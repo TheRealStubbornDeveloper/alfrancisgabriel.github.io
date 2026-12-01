@@ -335,50 +335,87 @@ code,.font-mono{font-family:'JetBrains Mono',monospace}
     <div class="fade-in mb-16">
       <span class="text-[#00ff88] font-mono text-sm">#03</span>
       <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Capabilities</h2>
-      <p class="text-zinc-500 mt-3 max-w-xl">Tools and technologies I've shipped to production.</p>
+      <p class="text-zinc-500 mt-3 max-w-xl">Data engineering is the core of my work — ETL, Spark, and cloud data platform systems in production. Supporting stack below.</p>
+    </div>
+
+    <div class="fade-in mb-5 flex items-center gap-4">
+      <span class="text-[10px] font-mono tracking-[2px] uppercase text-[#00ff88] shrink-0">Core focus / data engineering</span>
+      <span class="h-px w-full bg-white/[.06]"></span>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover">
-        <span class="text-2xl mb-3 block">🐍</span>
-        <h4 class="text-white font-semibold text-sm">Python</h4>
-        <p class="text-zinc-600 text-xs mt-1">Django, FastAPI, Airflow, Spark</p>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">⚙️</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">ETL</span></div>
+        <h4 class="text-white font-semibold text-sm">ETL Pipelines</h4>
+        <p class="text-zinc-600 text-xs mt-1">Airflow, Kafka, dbt, scheduled DAGs</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.05s">
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.05s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🟨</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">AWS</span></div>
+        <h4 class="text-white font-semibold text-sm">AWS Glue</h4>
+        <p class="text-zinc-600 text-xs mt-1">Data Catalog, crawlers, PySpark jobs</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.1s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🔺</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">LAKEHOUSE</span></div>
+        <h4 class="text-white font-semibold text-sm">Databricks</h4>
+        <p class="text-zinc-600 text-xs mt-1">Delta Lake, Spark, collaborative notebooks</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.15s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">✨</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">COMPUTE</span></div>
+        <h4 class="text-white font-semibold text-sm">Spark</h4>
+        <p class="text-zinc-600 text-xs mt-1">PySpark, Structured Streaming, tuning</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.05s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🗄️</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">HADOOP</span></div>
+        <h4 class="text-white font-semibold text-sm">Hadoop</h4>
+        <p class="text-zinc-600 text-xs mt-1">HDFS, Hive, MapReduce</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.1s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🧮</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">JVM</span></div>
+        <h4 class="text-white font-semibold text-sm">Scala</h4>
+        <p class="text-zinc-600 text-xs mt-1">Typed Spark jobs, transformations</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.15s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">📓</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">NOTEBOOKS</span></div>
+        <h4 class="text-white font-semibold text-sm">Jupyter Notebooks</h4>
+        <p class="text-zinc-600 text-xs mt-1">EDA, prototyping, data validation</p>
+      </div>
+      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.2s">
+        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🐍</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">PYTHON</span></div>
+        <h4 class="text-white font-semibold text-sm">Python &amp; SQL</h4>
+        <p class="text-zinc-600 text-xs mt-1">pandas, PySpark, warehouse queries</p>
+      </div>
+    </div>
+
+    <div class="fade-in mt-10 mb-5 flex items-center gap-4">
+      <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600 shrink-0">Supporting stack</span>
+      <span class="h-px w-full bg-white/[.06]"></span>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover">
         <span class="text-2xl mb-3 block">🟦</span>
-        <h4 class="text-white font-semibold text-sm">TypeScript</h4>
+        <h4 class="text-white font-semibold text-sm">TypeScript / JavaScript</h4>
         <p class="text-zinc-600 text-xs mt-1">React, Vue, Node, Express</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.1s">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.05s">
         <span class="text-2xl mb-3 block">🔷</span>
         <h4 class="text-white font-semibold text-sm">Go</h4>
         <p class="text-zinc-600 text-xs mt-1">API routers, CLIs, infrastructure</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.15s">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.1s">
         <span class="text-2xl mb-3 block">🦀</span>
         <h4 class="text-white font-semibold text-sm">Rust</h4>
         <p class="text-zinc-600 text-xs mt-1">Systems tooling, CLI utilities</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.05s">
-        <span class="text-2xl mb-3 block">🗄️</span>
-        <h4 class="text-white font-semibold text-sm">Data Stack</h4>
-        <p class="text-zinc-600 text-xs mt-1">Spark, Kafka, Airflow, dbt</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.1s">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.15s">
         <span class="text-2xl mb-3 block">☁️</span>
         <h4 class="text-white font-semibold text-sm">Cloud</h4>
         <p class="text-zinc-600 text-xs mt-1">AWS, GCP, Azure, Vercel</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.15s">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.2s">
         <span class="text-2xl mb-3 block">🤖</span>
-        <h4 class="text-white font-semibold text-sm">AI/Agents</h4>
+        <h4 class="text-white font-semibold text-sm">AI / Agents</h4>
         <p class="text-zinc-600 text-xs mt-1">Hermes, OmniRoute, LLM ops</p>
       </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.15s">
-        <span class="text-2xl mb-3 block">🟨</span>
-        <h4 class="text-white font-semibold text-sm">JavaScript</h4>
-        <p class="text-zinc-600 text-xs mt-1">Node, Express, React, browser tooling</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.2s">
+      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.25s">
         <span class="text-2xl mb-3 block">🔧</span>
         <h4 class="text-white font-semibold text-sm">DevOps</h4>
         <p class="text-zinc-600 text-xs mt-1">Docker, K8s, CI/CD, Terraform</p>

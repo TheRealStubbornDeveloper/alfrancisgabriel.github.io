@@ -1,6 +1,9 @@
-stubborndeveloper.top — I build goodshit.
+# stubborndeveloper.top
 
-Al Francis Gabriel Bolima. Antipolo, PH.
-AI agent tooling, data pipelines, full-stack.
+Personal portfolio of Al Francis Gabriel Bolima — Developer / Data Engineer, based in Antipolo, PH.
 
-Static site. GitHub Pages. Neon. Zero bullshit.
+Focus: production data pipelines, cloud infrastructure, and AI agent tooling.
+
+Static site deployed with GitHub Pages.
+
+Source and layout: `index.html`. Analytics data: `stubborn-stats/data/`.

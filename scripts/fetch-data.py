@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 
@@ -61,16 +61,27 @@ def main():
 
     print(f"Fetching repos for {USERNAME}...")
     repos = gh_get_all(f"/users/{USERNAME}/repos", {"sort": "updated"})
-    repos = [r for r in repos if not r["fork"]]
+    # Public, non-fork repositories only — never publish private repo names.
+    repos = [r for r in repos if not r["fork"] and not r["private"]]
 
-    # Filter out trivial/boilerplate repos
-    TRIVIAL = {
+    # Keep in sync with the HIDDEN set in index.html so generated data
+    # matches what the live GitHub feed actually displays.
+    HIDDEN = {
         'Bluehacks','CovidDataGrabber','Genopets-Claim-Solana-Wallet-Scanner',
-        'OOPACT7','TheRealStubbornDeveloper','alfrancisgabriel','almanac',
+        'OOPACT7','OOP-Python-Project-Web-For-Greg','almanac',
         'django3aws','learning_go','nodejs-express-boilerplate','react_fetch',
-        'remote-desktop','spark-code','vuejshelpexample','webhooktest'
+        'remote-desktop','spark-code','vuejshelpexample','webhooktest',
+        'recipeofyourmom','recipeofyourmom_react_native','recipe-of-your-mom-dev',
+        'console_python_machine_problem_of_a_friend','RPG_OOP_GAME',
+        'Edukado-Frontend','Edukado-Backend','Full-Edukado-Main',
+        'AspNetZeroLearningProject','Jenkins-Exploration','tutorial','Lahi',
+        'facerecognizer','RestMVC','flask-rest-auth','StaticPaybtawsan',
+        'Lifesteal','EternalWayfinder','pomodoroofthekings','hub',
+        'geolocatornew','geolocatorip','csvtodocx',
+        'TheRealStubbornDeveloper','alfrancisgabriel','alfrancisgabriel.github.io',
+        'gabtech.ml','portfoliov1'
     }
-    repos = [r for r in repos if r["name"] not in TRIVIAL]
+    repos = [r for r in repos if r["name"] not in HIDDEN]
 
     # Build repos list
     repo_list = []
@@ -111,7 +122,7 @@ def main():
         "top_language": top_lang,
         "most_starred": most_starred["name"] if most_starred else None,
         "most_starred_count": most_starred["stars"] if most_starred else 0,
-        "updated_at": datetime.utcnow().isoformat() + "Z",
+        "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     }
 
     # Language overview (fetch per-repo langs)
@@ -140,7 +151,7 @@ def main():
     with open(os.path.join(OUTPUT_DIR, "languages.json"), "w") as f:
         json.dump(lang_overview, f, indent=2)
 
-    print(f"Done. {len(repo_list)} repos → {len(lang_overview)} languages")
+    print(f"Done. {len(repo_list)} repos -> {len(lang_overview)} languages")
     print(f"Total stars: {total_stars} | Top lang: {top_lang}")
 
 if __name__ == "__main__":

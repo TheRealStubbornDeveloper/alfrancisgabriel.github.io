@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Al Francis Gabriel Bolima, Developer / Data Engineer. Explore production data architecture, an interactive ETL demo, and selected engineering projects.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Al Francis Gabriel Bolima, Developer / Data Engineer. Explore production data architecture and an interactive ETL demo with anomaly detection.">
+  <meta name="theme-color" content="#0d1622">
   <title>Al Francis Gabriel Bolima | Developer / Data Engineer</title>
   <link rel="canonical" href="https://stubborndeveloper.top/">
-  <link rel="icon" href="assets/img/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/portfolio.js"></script>
+  <link rel="icon" href="assets/img/monogram.svg?v=steel" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=steel">
+  <script defer src="assets/portfolio.js?v=steel"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#hero"><img src="assets/img/monogram.svg" width="36" height="36" alt=""> <span>Al Francis Gabriel Bolima</span></a>
+      <a class="brand" href="#hero"><img src="assets/img/monogram.svg?v=steel" width="36" height="36" alt=""> <span>Al Francis Gabriel Bolima</span></a>
       <nav aria-label="Main navigation">
         <a href="#projects">Work</a>
         <a href="#skills">Stack</a>
@@ -26,57 +26,61 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero wrap" id="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Developer / Data Engineer</p>
-        <h1 id="hero-title">From raw data<br>to <em>reliable systems.</em></h1>
-        <p class="lede">I’m Al Francis Gabriel Bolima. I build and maintain data pipelines, cloud infrastructure, and the tools teams use to put data to work.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="https://github.com/TheRealStubbornDeveloper">GitHub <span aria-hidden="true">↗</span></a>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Developer / Data Engineer</p>
+          <h1 id="hero-title">From raw data <span>to reliable systems.</span></h1>
+          <p class="lede">I’m Al Francis Gabriel Bolima. I build and maintain data pipelines, cloud infrastructure, and the tools teams use to put data to work.</p>
+          <div class="actions">
+            <a class="button light" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+            <a class="button outline" href="#pipeline-demo">Try the pipeline <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-location">Antipolo, Rizal, Philippines</p>
         </div>
-        <p class="hero-location">Antipolo, Rizal, Philippines</p>
-      </div>
 
-      <figure class="hero-diagram">
-        <figcaption><span>Data pipeline</span><span>01 / SYSTEM OVERVIEW</span></figcaption>
-        <svg class="flow-graphic" viewBox="0 0 440 260" role="img" aria-labelledby="flow-title flow-desc">
-          <title id="flow-title">From three source streams to one curated dataset</title>
-          <desc id="flow-desc">Three input paths merge at a transformation step, then converge into an organized grid of output rows.</desc>
-          <defs>
-            <pattern id="grid-dots" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="#a79bc3" opacity=".25"/>
-            </pattern>
-          </defs>
-          <rect x="1" y="1" width="438" height="258" rx="12" fill="url(#grid-dots)" stroke="#433953"/>
-          <g fill="none" stroke="#bcb1dc" stroke-width="1.5">
-            <path d="M79 71H121Q138 71 138 88V113Q138 130 155 130H185"/>
-            <path d="M79 130H185"/>
-            <path d="M79 189H121Q138 189 138 172V147Q138 130 155 130"/>
-            <path d="M255 130H333"/>
-          </g>
-          <g fill="#2d263d" stroke="#a396c0" stroke-width="1.5">
-            <rect x="37" y="55" width="42" height="32" rx="5"/>
-            <rect x="37" y="114" width="42" height="32" rx="5"/>
-            <rect x="37" y="173" width="42" height="32" rx="5"/>
-          </g>
-          <path d="M47 66h14m-14 10h21m-21 49h21m-21 10h10m-10 49h17m-17 10h13" stroke="#cbbfe5" stroke-width="1.5" stroke-linecap="round"/>
-          <rect x="185" y="95" width="70" height="70" rx="13" fill="#c8b8ec"/>
-          <path d="M204 117h32l-12 13v12l-8 4v-16z" fill="none" stroke="#34244c" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="138" cy="130" r="4" fill="#e4a58d"/>
-          <circle cx="293" cy="130" r="4" fill="#e4a58d"/>
-          <rect x="333" y="105" width="68" height="50" rx="6" fill="#39304c" stroke="#cbbfe5" stroke-width="1.5"/>
-          <path d="M333 119h68m-68 12h68m-68 12h68m-49-24v36m24-36v36" fill="none" stroke="#cbbfe5" stroke-width="1.3"/>
-        </svg>
-        <div class="flow-legend" aria-hidden="true"><span>01 <b>Ingest</b></span><span>02 <b>Transform</b></span><span>03 <b>Deliver</b></span></div>
-      </figure>
+        <figure class="hero-diagram">
+          <figcaption><span>Data pipeline</span><span>System overview</span></figcaption>
+          <svg class="flow-graphic" viewBox="0 0 440 260" role="img" aria-labelledby="flow-title flow-desc">
+            <title id="flow-title">From three source streams to one curated dataset</title>
+            <desc id="flow-desc">Three input paths merge at a quality check. Cleaned rows flow into a table, and flagged amounts are marked for review.</desc>
+            <defs>
+              <pattern id="grid-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#7a9cbb" opacity=".30"/>
+              </pattern>
+            </defs>
+            <rect x="1" y="1" width="438" height="258" rx="7" fill="url(#grid-dots)" stroke="#34495f"/>
+            <g fill="none" stroke="#8ab5dc" stroke-width="1.5">
+              <path d="M79 71H121Q138 71 138 88V113Q138 130 155 130H185"/>
+              <path d="M79 130H185"/>
+              <path d="M79 189H121Q138 189 138 172V147Q138 130 155 130"/>
+              <path d="M255 130H333"/>
+            </g>
+            <g fill="#1a2c40" stroke="#83a6c6" stroke-width="1.5">
+              <rect x="37" y="55" width="42" height="32" rx="5"/>
+              <rect x="37" y="114" width="42" height="32" rx="5"/>
+              <rect x="37" y="173" width="42" height="32" rx="5"/>
+            </g>
+            <path d="M47 66h14m-14 10h21m-21 49h21m-21 10h10m-10 49h17m-17 10h13" stroke="#b8d5ed" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M220 165v47h16" fill="none" stroke="#ffc07a" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="244" y="216" fill="#ffc07a" class="diagram-caption">Anomaly review</text>
+            <rect x="185" y="95" width="70" height="70" rx="9" fill="#9ac8ef"/>
+            <path d="M204 117h32l-12 13v12l-8 4v-16z" fill="none" stroke="#16324d" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="138" cy="130" r="4" fill="#9ac8ef"/>
+            <circle cx="293" cy="130" r="4" fill="#9ac8ef"/>
+            <rect x="333" y="105" width="68" height="50" rx="5" fill="#1a2c40" stroke="#b8d5ed" stroke-width="1.5"/>
+            <path d="M333 119h68m-68 12h68m-68 12h68m-49-24v36m24-36v36" fill="none" stroke="#b8d5ed" stroke-width="1.3"/>
+          </svg>
+          <div class="flow-legend" aria-hidden="true"><span>01 <b>Ingest</b></span><span>02 <b>Validate</b></span><span>03 <b>Publish</b></span></div>
+        </figure>
+      </div>
     </section>
 
     <section class="section work-section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">01 / Selected work</p>
-          <div><h2 id="projects-title">Data engineering in practice</h2><p>See how the pieces fit together, then run a small pipeline and inspect what it does to each record.</p></div>
+          <div><h2 id="projects-title">Data engineering in practice</h2><p>See the architecture, then run a small pipeline to clean records and flag unusual amounts.</p></div>
         </div>
 
         <article class="architecture panel" aria-labelledby="architecture-title">
@@ -90,30 +94,48 @@
             <li><span class="step-number">03</span><h4>Publish</h4><p>Write curated tables for repeatable queries and reporting.</p><span class="tech-label">Delta Lake · SQL</span></li>
             <li><span class="step-number">04</span><h4>Serve</h4><p>Give dashboards, internal APIs, and AI workflows a consistent data source.</p><span class="tech-label">Dashboards · APIs</span></li>
           </ol>
-          <p class="architecture-note"><strong>Across the pipeline:</strong> scheduling, data quality checks, and monitoring.</p>
+          <p class="architecture-note"><strong>Across the pipeline:</strong> scheduling, data quality checks, anomaly detection, and monitoring.</p>
         </article>
 
         <article class="demo panel" id="pipeline-demo" aria-labelledby="demo-title">
           <div class="project-heading">
             <div><p class="tag">Interactive demo</p><h3 id="demo-title">Messy data → clean table</h3></div>
-            <p>Six synthetic records go through schema checks, field normalization, and deduplication. Run the demo to compare the input with the output.</p>
+            <p>Normalize and deduplicate sample transaction records, then flag amounts that stand out from others in the same currency.</p>
           </div>
           <div class="demo-toolbar">
-            <p>Sample customer records <span>·</span> Runs in your browser</p>
+            <p id="sampleDescription">Synthetic transaction records · runs in your browser</p>
             <button class="button primary" type="button" id="runPipeline" disabled>Run pipeline <span aria-hidden="true">→</span></button>
           </div>
-          <div class="demo-grid">
-            <div class="demo-pane">
-              <h4>01 / Raw input <span>JSON</span></h4>
-              <pre id="rawData" tabindex="0"><code>Sample records are loaded by the demo.</code></pre>
-            </div>
-            <div class="demo-pane">
-              <h4>02 / Clean output <span>Table</span></h4>
-              <p class="demo-status" id="pipelineStatus" role="status">Ready to run. Results will appear here.</p>
-              <div id="cleanOutput" class="output-scroll"></div>
-              <ul id="pipelineLog" class="run-log" hidden></ul>
-            </div>
+          <details class="source-input demo-pane">
+            <summary>01 / Inspect raw input <span>JSON</span></summary>
+            <pre id="rawData" tabindex="0"><code>Sample records are loaded by the demo.</code></pre>
+          </details>
+          <div class="demo-pane">
+            <h4>02 / Clean output <span>Table</span></h4>
+            <p class="demo-status" id="pipelineStatus" role="status">Run the pipeline to see validated records and the review queue.</p>
+            <div id="cleanOutput" class="output-scroll"></div>
+            <ul id="pipelineLog" class="run-log" hidden></ul>
           </div>
+          <section class="anomaly" id="anomaly-detection" aria-labelledby="anomaly-title">
+            <div>
+              <p class="tag">03 / Data quality</p>
+              <h4 id="anomaly-title">Anomaly detection</h4>
+              <p>Compare amounts to the median for their currency. Flag outliers for review and keep them in the output.</p>
+              <label for="anomalyThreshold">Score threshold</label>
+              <select id="anomalyThreshold" aria-describedby="thresholdHelp" disabled>
+                <option value="2.5">2.5 · More sensitive</option>
+                <option value="3.5" selected>3.5 · Default</option>
+                <option value="5">5.0 · Less sensitive</option>
+              </select>
+              <p id="thresholdHelp" class="muted-note">Scores above the threshold are flagged.</p>
+            </div>
+            <div class="review-queue">
+              <h5>Review queue</h5>
+              <p id="anomalyStatus" class="muted-note" role="status">Run the pipeline to score the cleaned records.</p>
+              <ul id="reviewList"></ul>
+              <ul id="anomalyBaselines"></ul>
+            </div>
+          </section>
           <details class="rules">
             <summary>Review the transformation rules</summary>
             <ol>
@@ -121,6 +143,7 @@
               <li>Parse dates to ISO format and store amounts as integer cents, with a separate currency field.</li>
               <li>Reject rows with invalid email addresses, dates, or amounts.</li>
               <li>Group by email address, keep the newest valid record, then sort by date.</li>
+              <li>Within each currency, score the amount using the absolute modified z-score: 0.6745 × distance from the median ÷ median absolute deviation (MAD). Skip scoring if there are fewer than five records or if the MAD is zero.</li>
             </ol>
             <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js">Read the JavaScript implementation <span aria-hidden="true">↗</span></a>
           </details>

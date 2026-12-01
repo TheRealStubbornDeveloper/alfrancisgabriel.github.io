@@ -19,7 +19,7 @@
 .bar-list li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 3rem; align-items: center; gap: .5rem; font-size: .78rem; overflow-wrap: anywhere; }
 .bar-list li span:last-child { text-align: right; color: var(--muted); }
 .bar-track { display: block; height: .45rem; overflow: hidden; border-radius: 8px; background: var(--soft); }
-.bar-fill { display: block; height: 100%; border-radius: inherit; background: #8062ad; }
+.bar-fill { display: block; height: 100%; border-radius: inherit; background: #467eaf; }
 .repo-detail { border-bottom: 1px solid var(--rule); }
 .repo-detail:last-child { border-bottom: 0; }
 .repo-detail > summary { padding: .8rem 1rem; color: var(--ink); cursor: pointer; overflow-wrap: anywhere; }
@@ -30,7 +30,7 @@
 .repo-detail-body .bar-list { max-width: 34rem; }
 
 .source-bar { display: flex; flex-wrap: wrap; gap: .45rem; }
-.source-bar button[aria-pressed="true"] { color: #402d60; border-color: #b8a5d4; background: var(--accent-light); }
+.source-bar button[aria-pressed="true"] { color: var(--accent); border-color: #7899ba; background: var(--accent-light); }
 .news-list { display: grid; gap: .65rem; max-width: 58rem; }
 .news-card { display: block; padding: 1rem 1.25rem; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .news-card:hover { border-color: var(--accent); }
@@ -44,7 +44,7 @@ button.city-card { cursor: pointer; }
 button.city-card:hover, .city-card[aria-expanded="true"] { border-color: var(--accent); }
 .city-card[aria-expanded="true"] { background: var(--accent-light); }
 .city-card .city-name { font-size: 1rem; font-weight: 720; }
-.city-card .city-temperature { font-family: var(--serif); font-size: 2rem; line-height: 1.15; }
+.city-card .city-temperature { font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
 .city-card .city-meta, .forecast-grid .city-meta { color: var(--muted); font-size: .81rem; }
 .forecast-panel { margin: 0 0 1rem; scroll-margin-top: .5rem; }
 .forecast-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .55rem; }

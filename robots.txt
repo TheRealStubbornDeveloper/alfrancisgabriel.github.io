@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: /contact
-Sitemap: https://alfrancisgabriel.github.io/sitemap/en.xml
+Sitemap: https://stubborndeveloper.top/sitemap/en.xml

@@ -10,6 +10,11 @@ import requests
 
 USERNAME = "TheRealStubbornDeveloper"
 GITHUB_API = "https://api.github.com"
+FEATURED_REPOS = {
+    "databar-redis-ec2",
+    "database-learning-app",
+    "pi-pii-mask",
+}
 OUTPUT_DIR = os.environ.get(
     "ANALYTICS_OUTPUT_DIR",
     os.path.join(os.path.dirname(__file__), "..", "stubborn-stats", "data")
@@ -61,27 +66,11 @@ def main():
 
     print(f"Fetching repos for {USERNAME}...")
     repos = gh_get_all(f"/users/{USERNAME}/repos", {"sort": "updated"})
-    # Public, non-fork repositories only — never publish private repo names.
-    repos = [r for r in repos if not r["fork"] and not r["private"]]
-
-    # Keep in sync with the HIDDEN set in index.html so generated data
-    # matches what the live GitHub feed actually displays.
-    HIDDEN = {
-        'Bluehacks','CovidDataGrabber','Genopets-Claim-Solana-Wallet-Scanner',
-        'OOPACT7','OOP-Python-Project-Web-For-Greg','almanac',
-        'django3aws','learning_go','nodejs-express-boilerplate','react_fetch',
-        'remote-desktop','spark-code','vuejshelpexample','webhooktest',
-        'recipeofyourmom','recipeofyourmom_react_native','recipe-of-your-mom-dev',
-        'console_python_machine_problem_of_a_friend','RPG_OOP_GAME',
-        'Edukado-Frontend','Edukado-Backend','Full-Edukado-Main',
-        'AspNetZeroLearningProject','Jenkins-Exploration','tutorial','Lahi',
-        'facerecognizer','RestMVC','flask-rest-auth','StaticPaybtawsan',
-        'Lifesteal','EternalWayfinder','pomodoroofthekings','hub',
-        'geolocatornew','geolocatorip','csvtodocx',
-        'TheRealStubbornDeveloper','alfrancisgabriel','alfrancisgabriel.github.io',
-        'gabtech.ml','portfoliov1'
-    }
-    repos = [r for r in repos if r["name"] not in HIDDEN]
+    # Publish only the portfolio's selected repositories, even as new repos are added.
+    repos = [
+        repo for repo in repos
+        if repo["name"] in FEATURED_REPOS and not repo["fork"] and not repo["private"]
+    ]
 
     # Build repos list
     repo_list = []

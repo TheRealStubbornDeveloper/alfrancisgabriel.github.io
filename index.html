@@ -1,744 +1,203 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StubbornDeveloper — I Build Good Products</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-::selection{background:#00ff8844;color:#fff}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#050505;color:#c0c0c0;}
-code,.font-mono{font-family:'JetBrains Mono',monospace}
-.neon-glow{box-shadow:0 0 20px rgba(0,255,136,.15),0 0 40px rgba(0,255,136,.05)}
-.neon-border{border-color:rgba(0,255,136,.2)}
-.neon-border:hover{border-color:rgba(0,255,136,.5)}
-.blur-bg{background:rgba(5,5,5,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-.typing-cursor::after{content:'|';animation:blink 1s step-end infinite;color:#00ff88}
-@keyframes blink{50%{opacity:0}}
-.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.code-line{position:relative;padding-left:1.5rem}
-.code-line::before{content:'>';position:absolute;left:0;color:#00ff88;font-family:'JetBrains Mono',monospace;font-weight:600}
-.gradient-text{background:linear-gradient(135deg,#00ff88,#00ddff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.card-hover{transition:all .25s cubic-bezier(.22,1,.36,1)}
-.card-hover:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,255,136,.08)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.animate-float{animation:float 4s ease-in-out infinite}
-@keyframes pulse-dot{0%,100%{opacity:.3}50%{opacity:1}}
-.pulse-dot{animation:pulse-dot 2s ease-in-out infinite}
-@keyframes spin-slow{to{transform:rotate(360deg)}}
-.spin-slow{animation:spin-slow 8s linear infinite}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Al Francis Gabriel Bolima, Developer / Data Engineer. Explore production data architecture, an interactive ETL demo, and selected engineering projects.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Al Francis Gabriel Bolima | Developer / Data Engineer</title>
+  <link rel="canonical" href="https://stubborndeveloper.top/">
+  <link rel="icon" href="assets/img/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/portfolio.js"></script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav class="fixed top-0 left-0 right-0 z-50 blur-bg border-b border-white/[0.04]">
-  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-[#00ff88] pulse-dot"></span>
-      <span class="font-mono font-bold text-sm tracking-widest text-white">Stubborn<span class="text-[#00ff88]">Dev</span></span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#hero"><img src="assets/img/monogram.svg" width="36" height="36" alt=""> <span>Al Francis Gabriel Bolima</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Work</a>
+        <a href="#skills">Stack</a>
+        <a href="#work">Experience</a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <div class="hidden md:flex items-center gap-8">
-      <a href="#work" class="text-xs tracking-[2px] uppercase text-zinc-500 hover:text-white transition-colors font-medium">Work</a>
-      <a href="#projects" class="text-xs tracking-[2px] uppercase text-zinc-500 hover:text-white transition-colors font-medium">Projects</a>
-      <a href="#skills" class="text-xs tracking-[2px] uppercase text-zinc-500 hover:text-white transition-colors font-medium">Skills</a>
-      <a href="#stats" class="text-xs tracking-[2px] uppercase text-zinc-500 hover:text-white transition-colors font-medium">Stats</a>
-      <a href="#about" class="text-xs tracking-[2px] uppercase text-zinc-500 hover:text-white transition-colors font-medium">About</a>
-    </div>
-    <a href="#contact" class="text-xs font-mono px-4 py-2 rounded-full border border-[#00ff88]/30 text-[#00ff88] hover:bg-[#00ff88]/10 transition-all">Contact</a>
-  </div>
-</nav>
+  </header>
 
-<!-- HERO -->
-<section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-16">
-  <div class="absolute inset-0 pointer-events-none">
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00ff88]/[.03] rounded-full blur-[120px]"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-[#00ddff]/[.03] rounded-full blur-[100px]"></div>
-  </div>
-  <div class="max-w-6xl mx-auto px-6 py-24 w-full">
-    <div class="grid md:grid-cols-2 gap-16 items-center">
-      <div class="fade-in">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></span>
-          <span class="text-xs font-mono text-zinc-500 tracking-wider">Al Francis Gabriel Bolima — Developer / Data Engineer · Antipolo, PH</span>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Developer / Data Engineer</p>
+        <h1 id="hero-title">From raw data<br>to <em>reliable systems.</em></h1>
+        <p class="lede">I’m Al Francis Gabriel Bolima. I build and maintain data pipelines, cloud infrastructure, and the tools teams use to put data to work.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="https://github.com/TheRealStubbornDeveloper">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-6">
-          I build<br>
-          <span class="gradient-text">good products.</span>
-        </h1>
-        <p class="text-base text-zinc-400 leading-relaxed max-w-lg mb-8">
-          Data engineering and AI infrastructure —<br>ongoing client engagements, built and maintained for production.<br>
-          <span class="text-[#00ff88]">Value is delivered, not promised.</span>
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#work" class="px-6 py-3 bg-[#00ff88] text-black font-semibold rounded-xl text-sm hover:shadow-[0_0_30px_rgba(0,255,136,.3)] transition-all">See my work →</a>
-          <a href="https://github.com/TheRealStubbornDeveloper" target="_blank" class="px-6 py-3 border border-zinc-700 rounded-xl text-sm text-zinc-300 hover:border-[#00ff88]/50 hover:text-white transition-all flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            GitHub
-          </a>
-        </div>
-        <div class="flex gap-6 mt-10 text-zinc-600 font-mono text-xs">
-          <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]/60"></span>Building Production Systems</span>
-          <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#00ddff]/60"></span>Data &amp; AI Infrastructure</span>
-        </div>
+        <p class="hero-location">Antipolo, Rizal, Philippines</p>
       </div>
-      <div class="fade-in hidden md:block" style="transition-delay:.15s">
-        <div class="relative">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#00ff88]/10 to-[#00ddff]/5 rounded-3xl blur-2xl"></div>
-          <div class="relative bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 font-mono text-sm leading-relaxed neon-glow">
-            <div class="flex gap-2 mb-4">
-              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-[#00ff88]/80"></span>
+
+      <figure class="hero-diagram">
+        <figcaption><span>Data pipeline</span><span>01 / SYSTEM OVERVIEW</span></figcaption>
+        <svg class="flow-graphic" viewBox="0 0 440 260" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">From three source streams to one curated dataset</title>
+          <desc id="flow-desc">Three input paths merge at a transformation step, then converge into an organized grid of output rows.</desc>
+          <defs>
+            <pattern id="grid-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#a79bc3" opacity=".25"/>
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="438" height="258" rx="12" fill="url(#grid-dots)" stroke="#433953"/>
+          <g fill="none" stroke="#bcb1dc" stroke-width="1.5">
+            <path d="M79 71H121Q138 71 138 88V113Q138 130 155 130H185"/>
+            <path d="M79 130H185"/>
+            <path d="M79 189H121Q138 189 138 172V147Q138 130 155 130"/>
+            <path d="M255 130H333"/>
+          </g>
+          <g fill="#2d263d" stroke="#a396c0" stroke-width="1.5">
+            <rect x="37" y="55" width="42" height="32" rx="5"/>
+            <rect x="37" y="114" width="42" height="32" rx="5"/>
+            <rect x="37" y="173" width="42" height="32" rx="5"/>
+          </g>
+          <path d="M47 66h14m-14 10h21m-21 49h21m-21 10h10m-10 49h17m-17 10h13" stroke="#cbbfe5" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="185" y="95" width="70" height="70" rx="13" fill="#c8b8ec"/>
+          <path d="M204 117h32l-12 13v12l-8 4v-16z" fill="none" stroke="#34244c" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="138" cy="130" r="4" fill="#e4a58d"/>
+          <circle cx="293" cy="130" r="4" fill="#e4a58d"/>
+          <rect x="333" y="105" width="68" height="50" rx="6" fill="#39304c" stroke="#cbbfe5" stroke-width="1.5"/>
+          <path d="M333 119h68m-68 12h68m-68 12h68m-49-24v36m24-36v36" fill="none" stroke="#cbbfe5" stroke-width="1.3"/>
+        </svg>
+        <div class="flow-legend" aria-hidden="true"><span>01 <b>Ingest</b></span><span>02 <b>Transform</b></span><span>03 <b>Deliver</b></span></div>
+      </figure>
+    </section>
+
+    <section class="section work-section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Selected work</p>
+          <div><h2 id="projects-title">Data engineering in practice</h2><p>See how the pieces fit together, then run a small pipeline and inspect what it does to each record.</p></div>
+        </div>
+
+        <article class="architecture panel" aria-labelledby="architecture-title">
+          <div class="project-heading">
+            <div><p class="tag">Reference architecture</p><h3 id="architecture-title">Production data &amp; AI pipeline</h3></div>
+            <p>A public design example for moving data from source systems into a warehouse and downstream applications.</p>
+          </div>
+          <ol class="architecture-grid">
+            <li><span class="step-number">01</span><h4>Ingest</h4><p>Land API payloads, events, and batch files in raw storage.</p><span class="tech-label">APIs · Kafka · S3</span></li>
+            <li><span class="step-number">02</span><h4>Transform</h4><p>Validate schemas, normalize fields, and flag records that fail checks.</p><span class="tech-label">AWS Glue · Apache Spark</span></li>
+            <li><span class="step-number">03</span><h4>Publish</h4><p>Write curated tables for repeatable queries and reporting.</p><span class="tech-label">Delta Lake · SQL</span></li>
+            <li><span class="step-number">04</span><h4>Serve</h4><p>Give dashboards, internal APIs, and AI workflows a consistent data source.</p><span class="tech-label">Dashboards · APIs</span></li>
+          </ol>
+          <p class="architecture-note"><strong>Across the pipeline:</strong> scheduling, data quality checks, and monitoring.</p>
+        </article>
+
+        <article class="demo panel" id="pipeline-demo" aria-labelledby="demo-title">
+          <div class="project-heading">
+            <div><p class="tag">Interactive demo</p><h3 id="demo-title">Messy data → clean table</h3></div>
+            <p>Six synthetic records go through schema checks, field normalization, and deduplication. Run the demo to compare the input with the output.</p>
+          </div>
+          <div class="demo-toolbar">
+            <p>Sample customer records <span>·</span> Runs in your browser</p>
+            <button class="button primary" type="button" id="runPipeline" disabled>Run pipeline <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-pane">
+              <h4>01 / Raw input <span>JSON</span></h4>
+              <pre id="rawData" tabindex="0"><code>Sample records are loaded by the demo.</code></pre>
             </div>
-            <div class="space-y-2">
-              <p class="text-zinc-400"><span class="text-[#00ff88]">stubborn@dev</span>:<span class="text-blue-400">~</span>$ whoami</p>
-              <p class="text-white pl-4">Al Francis Gabriel Bolima — Developer / Data Engineer</p>
-              <p class="text-zinc-400"><span class="text-[#00ff88]">stubborn@dev</span>:<span class="text-blue-400">~</span>$ stack</p>
-              <p class="text-white pl-4">Python / TypeScript / Go / JavaScript</p>
-              <p class="text-zinc-400"><span class="text-[#00ff88]">stubborn@dev</span>:<span class="text-blue-400">~</span>$ ./build --production</p>
-              <p class="text-[#00ff88] pl-4">Building good products...</p>
-              <p class="text-zinc-600 pl-4 text-xs pulse-dot">_</p>
+            <div class="demo-pane">
+              <h4>02 / Clean output <span>Table</span></h4>
+              <p class="demo-status" id="pipelineStatus" role="status">Ready to run. Results will appear here.</p>
+              <div id="cleanOutput" class="output-scroll"></div>
+              <ul id="pipelineLog" class="run-log" hidden></ul>
             </div>
           </div>
+          <details class="rules">
+            <summary>Review the transformation rules</summary>
+            <ol>
+              <li>Trim whitespace and standardize names, email addresses, and status values.</li>
+              <li>Parse dates to ISO format and store amounts as integer cents, with a separate currency field.</li>
+              <li>Reject rows with invalid email addresses, dates, or amounts.</li>
+              <li>Group by email address, keep the newest valid record, then sort by date.</li>
+            </ol>
+            <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js">Read the JavaScript implementation <span aria-hidden="true">↗</span></a>
+          </details>
+          <noscript><p class="demo-status">Enable JavaScript to run the simulation.</p></noscript>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Capabilities</p>
+        <div><h2 id="skills-title">The data engineering stack</h2><p>Tools for building pipelines, processing data at scale, and validating what gets delivered.</p></div>
+      </div>
+      <div class="stack-grid">
+        <article class="stack-card"><p class="eyebrow">01 / Pipelines</p><h3>ETL &amp; orchestration</h3><p>Batch ingestion, schema checks, and scheduled workflows.</p><ul class="chips"><li>AWS Glue</li><li>Airflow</li><li>Kafka</li><li>dbt</li></ul></article>
+        <article class="stack-card"><p class="eyebrow">02 / Processing</p><h3>Distributed compute</h3><p>Large-scale transformations, streaming workloads, and data lake processing.</p><ul class="chips"><li>Apache Spark</li><li>Hadoop</li><li>Scala</li><li>PySpark</li></ul></article>
+        <article class="stack-card"><p class="eyebrow">03 / Data platforms</p><h3>Lakehouse &amp; SQL</h3><p>Curated datasets for analytics, reporting, and downstream applications.</p><ul class="chips"><li>Databricks</li><li>Delta Lake</li><li>SQL</li><li>AWS S3</li></ul></article>
+        <article class="stack-card"><p class="eyebrow">04 / Validation</p><h3>Notebooks &amp; analysis</h3><p>Explore source data, prototype transformations, and verify results.</p><ul class="chips"><li>Jupyter Notebooks</li><li>Python</li><li>pandas</li></ul></article>
+      </div>
+      <p class="supporting"><strong>Supporting stack</strong> TypeScript / JavaScript, Go, Rust, Docker, Kubernetes, Terraform, and CI/CD.</p>
+    </section>
+
+    <section class="section experience-section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Experience</p>
+          <div><h2 id="work-title">Career &amp; background</h2><p>My work started with web applications and APIs, then expanded into data platforms, cloud infrastructure, and AI tooling.</p></div>
+        </div>
+        <div class="experience-grid">
+          <ol class="timeline" aria-label="Career timeline">
+            <li><p>January 2026 — Present</p><div><h3>Developer / Data Engineer</h3><p>Designing and maintaining production data pipelines and cloud infrastructure.</p></div></li>
+            <li><p>2024 — Present</p><div><h3>AI infrastructure</h3><p>Building supporting systems for model routing, orchestration, and deployment.</p></div></li>
+            <li><p>2021 — 2024</p><div><h3>Data engineering</h3><p>Developed ETL workflows and worked with data warehouses and lakes in the cloud.</p></div></li>
+            <li><p>2020 — 2022</p><div><h3>Software development</h3><p>Built web applications, REST APIs, authentication, and payment integrations.</p></div></li>
+          </ol>
+          <aside class="profile panel" id="about" aria-labelledby="about-title">
+            <p class="tag">About</p>
+            <h3 id="about-title">Al Francis Gabriel Bolima</h3>
+            <dl>
+              <div><dt>Based in</dt><dd>Antipolo, Rizal, Philippines</dd></div>
+              <div><dt>Education</dt><dd>Studied Computer Engineering at TIP Quezon City</dd></div>
+              <div><dt>Recognition</dt><dd>Programmer of the Year and High Honors, ACLC Antipolo</dd></div>
+            </dl>
+          </aside>
         </div>
       </div>
+    </section>
+
+    <section class="section wrap" id="stats" aria-labelledby="stats-title">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Open source</p>
+        <div><h2 id="stats-title">Selected repositories</h2><p>Public examples of infrastructure, privacy tooling, and database work.</p></div>
+      </div>
+      <div class="repo-grid">
+        <a class="repo-card panel" href="https://github.com/TheRealStubbornDeveloper/databar-redis-ec2"><span class="tag">Infrastructure as code</span><h3>databar-redis-ec2 <span aria-hidden="true">↗</span></h3><p>EC2 orchestration with AWS CloudFormation.</p></a>
+        <a class="repo-card panel" href="https://github.com/TheRealStubbornDeveloper/pi-pii-mask"><span class="tag">Data privacy</span><h3>pi-pii-mask <span aria-hidden="true">↗</span></h3><p>A lightweight extension that masks sensitive text in a coding agent workflow.</p></a>
+        <a class="repo-card panel" href="https://github.com/TheRealStubbornDeveloper/database-learning-app"><span class="tag">Databases</span><h3>database-learning-app <span aria-hidden="true">↗</span></h3><p>A learning project focused on database concepts.</p></a>
+      </div>
+      <div class="snapshot-link">
+        <p id="snapshot">Explore repository metrics and the language breakdown.</p>
+        <a class="text-link" href="stubborn-stats/">View GitHub analytics <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Get in touch</h2><p>For professional inquiries or questions about the work on this site.</p></div>
+        <div class="actions"><a class="button light" href="mailto:alfrancisgabriel@gmail.com">Send an email <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/TheRealStubbornDeveloper">GitHub profile <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Al Francis Gabriel Bolima</strong><br>Developer / Data Engineer</p>
+      <nav aria-label="Site tools"><a href="stubborn-stats/">GitHub analytics</a><a href="weather/">PH weather</a><a href="technews/">PH tech news</a><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io">Site source <span aria-hidden="true">↗</span></a></nav>
     </div>
-  </div>
-</section>
-
-<!-- CAREER -->
-<section id="work" class="py-24 md:py-32 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in mb-16">
-      <span class="text-[#00ff88] font-mono text-sm">#01</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Career trajectory</h2>
-      <p class="text-zinc-500 mt-3 max-w-xl">Continuous client engagements since 2020. Each phase added a new layer of capability — from production web systems to data infrastructure and AI agent tooling.</p>
-    </div>
-    <!-- Mobile: clean stacked layout -->
-    <div class="space-y-8 md:hidden">
-      <div class="fade-in border-l-2 border-[#00ff88] pl-5">
-        <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2020 — 2022</span>
-        <h3 class="text-base font-bold text-white mt-1">Web Development</h3>
-        <p class="text-zinc-500 text-sm mt-2 leading-relaxed">Django, Flask, Express, React. Built payment-integrated sites, REST APIs, authentication systems, and boilerplate tooling for rapid delivery.</p>
-      </div>
-      <div class="fade-in border-l-2 border-zinc-700 pl-5">
-        <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2021 — 2024</span>
-        <h3 class="text-base font-bold text-white mt-1">Data Engineering</h3>
-        <p class="text-zinc-500 text-sm mt-2 leading-relaxed">ETL pipelines with Airflow, Spark, and Kafka. Data warehouses and lakes on AWS, GCP, and Azure. Processed data at scale for production environments.</p>
-      </div>
-      <div class="fade-in border-l-2 border-[#00ff88] pl-5">
-        <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2024 — Present</span>
-        <h3 class="text-base font-bold text-white mt-1">AI Agent Tooling</h3>
-        <p class="text-zinc-500 text-sm mt-2 leading-relaxed">Building infrastructure and tooling for AI agents — routing layers, model orchestration, deployment pipelines. Production at scale.</p>
-      </div>
-    </div>
-
-    <!-- Desktop: centered timeline -->
-    <div class="relative hidden md:block">
-      <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#00ff88]/40 via-zinc-800 to-zinc-800/0"></div>
-      <div class="space-y-20">
-        <div class="fade-in relative grid grid-cols-2 gap-8">
-          <div class="text-right pr-12">
-            <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2020 — 2022</span>
-            <h3 class="text-lg font-bold text-white mt-1">Web Development</h3>
-            <p class="text-zinc-500 text-sm mt-3 leading-relaxed">Django, Flask, Express, React. Built payment-integrated sites, REST APIs, authentication systems, and boilerplate tooling for rapid delivery.</p>
-          </div>
-          <div class="absolute left-1/2 top-0 w-[18px] h-[18px] rounded-full bg-[#00ff88] border-[3px] border-[#050505] -translate-x-1/2"></div>
-        </div>
-        <div class="fade-in relative grid grid-cols-2 gap-8">
-          <div class="text-right">
-            <div class="absolute left-1/2 top-0 w-[18px] h-[18px] rounded-full bg-zinc-700 border-[3px] border-[#050505] -translate-x-1/2"></div>
-          </div>
-          <div class="pl-12">
-            <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2021 — 2024</span>
-            <h3 class="text-lg font-bold text-white mt-1">Data Engineering</h3>
-            <p class="text-zinc-500 text-sm mt-3 leading-relaxed">ETL pipelines with Airflow, Spark, and Kafka. Data warehouses and lakes on AWS, GCP, and Azure. Processed data at scale for production environments.</p>
-          </div>
-        </div>
-        <div class="fade-in relative grid grid-cols-2 gap-8">
-          <div class="text-right pr-12">
-            <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600">2024 — Present</span>
-            <h3 class="text-lg font-bold text-white mt-1">AI Agent Tooling</h3>
-            <p class="text-zinc-500 text-sm mt-3 leading-relaxed">Building infrastructure and tooling for AI agents — routing layers, model orchestration, deployment pipelines. Production at scale.</p>
-          </div>
-          <div class="absolute left-1/2 top-0 w-[18px] h-[18px] rounded-full bg-[#00ff88] border-[3px] border-[#050505] -translate-x-1/2 animate-pulse"></div>
-        </div>
-      </div>
-    </div>
-    <div class="fade-in mt-16 border-t border-white/[.04] pt-6">
-      <p class="text-zinc-500 text-sm leading-relaxed max-w-3xl">
-        <span class="text-[#00ff88] font-mono text-xs tracking-wider">CONTINUITY</span><br>
-        Ongoing retainer-based engagements with the same client teams — continuous development and infrastructure work since 2021, not one-off projects.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE PROJECTS -->
-<section id="projects" class="py-24 md:py-32 bg-zinc-900/20 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in mb-16">
-      <span class="text-[#00ff88] font-mono text-sm">#02</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Live projects</h2>
-      <p class="text-zinc-500 mt-3 max-w-xl">Deployed, running, generating value right now.</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="fade-in bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 card-hover hover:neon-border group">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="px-2.5 py-1 bg-[#00ff88]/10 rounded-md text-[10px] font-mono text-[#00ff88] tracking-wider">LIVE</span>
-          <span class="text-[10px] font-mono text-zinc-600">Dashboard</span>
-        </div>
-        <h3 class="font-bold text-white text-lg mb-2">Stubborn Stats</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed mb-4">GitHub analytics dashboard — repository, star, and language breakdown from @TheRealStubbornDeveloper.</p>
-        <div class="flex items-center justify-between">
-          <a href="/stubborn-stats/" class="text-xs font-mono text-[#00ff88] group-hover:underline">Open dashboard →</a>
-          <span class="w-2 h-2 rounded-full bg-[#00ff88] pulse-dot"></span>
-        </div>
-      </div>
-      <div class="fade-in bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 card-hover hover:neon-border group" style="transition-delay:.1s">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="px-2.5 py-1 bg-[#00ff88]/10 rounded-md text-[10px] font-mono text-[#00ff88] tracking-wider">LIVE</span>
-          <span class="text-[10px] font-mono text-zinc-600">Web App</span>
-        </div>
-        <h3 class="font-bold text-white text-lg mb-2">PH Weather</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed mb-4">Real-time weather for 13 PH cities. 3-day forecast, no API key needed. Open-Meteo powered, zero backend.</p>
-        <div class="flex items-center justify-between">
-          <a href="/weather/" class="text-xs font-mono text-[#00ff88] group-hover:underline">View forecast →</a>
-          <span class="w-2 h-2 rounded-full bg-[#00ff88] pulse-dot"></span>
-        </div>
-      </div>
-      <div class="fade-in bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 card-hover hover:neon-border group" style="transition-delay:.2s">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="px-2.5 py-1 bg-amber-500/10 rounded-md text-[10px] font-mono text-amber-400 tracking-wider">IN DEV</span>
-          <span class="text-[10px] font-mono text-zinc-600">SaaS</span>
-        </div>
-        <h3 class="font-bold text-white text-lg mb-2">Minchin</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed mb-4">Pay-per-use Google Drive sharing platform. Vercel serverless, Vite SPA, EJS admin dashboard.</p>
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-mono text-zinc-600">Filedrive</span>
-          <span class="w-2 h-2 rounded-full bg-amber-500 pulse-dot"></span>
-        </div>
-      </div>
-    </div>
-    <div class="fade-in mt-8 grid md:grid-cols-2 gap-5">
-      <div class="bg-zinc-900/20 border border-zinc-800/50 rounded-2xl p-6 card-hover hover:neon-border group">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-[10px] font-mono text-zinc-600">Infrastructure</span>
-        </div>
-        <h3 class="font-bold text-white mb-2">OmniRoute API Gateway</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed">AI model routing layer — multi-provider fallback, vision format conversion, rate limiting. Routes to Anthropic/OpenAI/xAI/Railway via agentrouter.</p>
-      </div>
-      <div class="bg-zinc-900/20 border border-zinc-800/50 rounded-2xl p-6 card-hover hover:neon-border group">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="px-2.5 py-1 bg-[#00ddff]/10 rounded-md text-[10px] font-mono text-[#00ddff] tracking-wider">DEMO</span>
-          <span class="text-[10px] font-mono text-zinc-600">Data Engineering</span>
-        </div>
-        <h3 class="font-bold text-white mb-2">Messy → Clean Pipeline</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed mb-4">Interactive simulation: inconsistent raw records in, typed and deduplicated dataset out. Synthetic data only.</p>
-        <a href="#pipeline-demo" class="text-xs font-mono text-[#00ff88] group-hover:underline">Run simulation →</a>
-      </div>
-    </div>
-
-    <!-- REFERENCE ARCHITECTURE -->
-    <div class="fade-in mt-8 bg-zinc-900/40 border border-[#00ff88]/20 rounded-2xl p-6 md:p-8 card-hover">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="px-2.5 py-1 bg-[#00ddff]/10 rounded-md text-[10px] font-mono text-[#00ddff] tracking-wider">REFERENCE IMPLEMENTATION</span>
-        <span class="text-[10px] font-mono text-zinc-600">Enterprise / Client Systems</span>
-      </div>
-      <h3 class="font-bold text-white text-xl mb-2">Production Data &amp; AI Pipeline Architecture</h3>
-      <p class="text-zinc-500 text-sm leading-relaxed mb-7 max-w-3xl">A public, non-confidential reference implementation of the ETL and cloud infrastructure pattern I build and maintain for clients. Synthetic data only — no client systems, credentials, or datasets are shown.</p>
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-3 items-stretch">
-        <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-xl p-4">
-          <div class="text-[10px] font-mono text-[#00ff88] tracking-wider mb-2">01 / SOURCE</div>
-          <div class="text-white font-semibold text-sm">Ingestion</div>
-          <div class="text-zinc-500 text-xs mt-1 leading-relaxed">Public APIs · webhooks · batch files</div>
-          <div class="flex flex-wrap gap-1.5 mt-3"><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">REST</span><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Events</span></div>
-        </div>
-        <div class="hidden md:flex items-center justify-center text-[#00ff88] font-mono text-lg">→</div>
-        <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-xl p-4">
-          <div class="text-[10px] font-mono text-[#00ff88] tracking-wider mb-2">02 / TRANSFORM</div>
-          <div class="text-white font-semibold text-sm">ETL &amp; Orchestration</div>
-          <div class="text-zinc-500 text-xs mt-1 leading-relaxed">Scheduled DAGs · streaming · batch jobs</div>
-          <div class="flex flex-wrap gap-1.5 mt-3"><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Airflow</span><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Kafka</span><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Spark</span></div>
-        </div>
-        <div class="hidden md:flex items-center justify-center text-[#00ff88] font-mono text-lg">→</div>
-        <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-xl p-4">
-          <div class="text-[10px] font-mono text-[#00ff88] tracking-wider mb-2">03 / STORE</div>
-          <div class="text-white font-semibold text-sm">Warehouse &amp; Cache</div>
-          <div class="text-zinc-500 text-xs mt-1 leading-relaxed">Cloud warehouse · low-latency reads</div>
-          <div class="flex flex-wrap gap-1.5 mt-3"><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Warehouse</span><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">Redis</span></div>
-        </div>
-        <div class="hidden md:flex items-center justify-center text-[#00ff88] font-mono text-lg">→</div>
-        <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-xl p-4">
-          <div class="text-[10px] font-mono text-[#00ff88] tracking-wider mb-2">04 / SERVE</div>
-          <div class="text-white font-semibold text-sm">LLM Routing API</div>
-          <div class="text-zinc-500 text-xs mt-1 leading-relaxed">Model orchestration · fallback routing</div>
-          <div class="flex flex-wrap gap-1.5 mt-3"><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">API Gateway</span><span class="text-[10px] font-mono text-zinc-500 border border-zinc-700 rounded px-1.5 py-0.5">LLM Ops</span></div>
-        </div>
-      </div>
-      <p class="text-xs text-zinc-600 mt-6 leading-relaxed">Client production environments are covered by NDA. This diagram is a generic public demo of the same architecture pattern — useful for walkthroughs without exposing any client data or infrastructure.</p>
-    </div>
-
-    <!-- DATA PIPELINE SIMULATOR -->
-    <div id="pipeline-demo" class="fade-in mt-8 bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 md:p-8">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="px-2.5 py-1 bg-[#00ff88]/10 rounded-md text-[10px] font-mono text-[#00ff88] tracking-wider">INTERACTIVE DEMO</span>
-        <span class="text-[10px] font-mono text-zinc-600">Data Engineering</span>
-      </div>
-      <h3 class="font-bold text-white text-xl mb-2">Messy → Clean: a data pipeline simulation</h3>
-      <p class="text-zinc-500 text-sm leading-relaxed mb-6 max-w-3xl">Raw records from different systems, with the problems that actually show up: mixed date formats, inconsistent casing, duplicate keys, currency strings, and missing values. Run the pipeline to watch deterministic rules produce a typed, deduplicated dataset. Synthetic data only.</p>
-      <div class="grid md:grid-cols-2 gap-5">
-        <div class="bg-zinc-950/40 border border-zinc-800 rounded-xl p-5">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase">01 / Raw input</h4>
-            <span class="text-[10px] font-mono text-amber-400">6 records · mixed formats</span>
-          </div>
-          <pre id="rawData" class="text-[11px] leading-relaxed text-zinc-400 font-mono whitespace-pre-wrap break-words max-h-72 overflow-auto"></pre>
-        </div>
-        <div class="bg-zinc-950/40 border border-zinc-800 rounded-xl p-5">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase">02 / Clean output</h4>
-            <button id="runPipeline" type="button" class="text-[11px] font-mono px-3 py-1.5 rounded-lg border border-[#00ff88]/40 text-[#00ff88] hover:bg-[#00ff88]/10 transition-all">Run pipeline →</button>
-          </div>
-          <div id="cleanOutput" class="text-[11px] font-mono text-zinc-600 max-h-72 overflow-auto">Awaiting input. Press "Run pipeline" to transform the raw records.</div>
-          <div id="pipelineLog" class="mt-4 space-y-1 text-[11px] font-mono text-zinc-600"></div>
-        </div>
-      </div>
-      <details class="mt-6 border-t border-white/[.04] pt-5">
-        <summary class="cursor-pointer text-xs font-mono text-zinc-500 hover:text-[#00ff88] transition-colors">Show transformation rules (Python-style) ▾</summary>
-        <pre class="mt-4 text-[11px] leading-relaxed text-zinc-500 font-mono whitespace-pre-wrap overflow-auto bg-zinc-950/40 border border-zinc-800 rounded-xl p-4">clean = (
-    raw
-    .pipe(trim_and_titlecase_names)
-    .pipe(normalize_emails)
-    .pipe(parse_dates)          # MM/DD/YYYY, ISO, "15 Mar 2024" -&gt; ISO
-    .pipe(parse_amounts)        # "$1,250.00" -&gt; 1250.00 (float)
-    .pipe(drop_invalid)         # bad email / missing amount -&gt; rejected
-    .pipe(deduplicate, key="email", keep="latest")
-)</pre>
-      </details>
-      <p class="text-xs text-zinc-600 mt-5 leading-relaxed">All records above are fabricated for the demo — the same shape of cleanup that feeds a warehouse table.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="py-24 md:py-32 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in mb-16">
-      <span class="text-[#00ff88] font-mono text-sm">#03</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Capabilities</h2>
-      <p class="text-zinc-500 mt-3 max-w-xl">Data engineering is the core of my work — ETL, Spark, and cloud data platform systems in production. Supporting stack below.</p>
-    </div>
-
-    <div class="fade-in mb-5 flex items-center gap-4">
-      <span class="text-[10px] font-mono tracking-[2px] uppercase text-[#00ff88] shrink-0">Core focus / data engineering</span>
-      <span class="h-px w-full bg-white/[.06]"></span>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">⚙️</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">ETL</span></div>
-        <h4 class="text-white font-semibold text-sm">ETL Pipelines</h4>
-        <p class="text-zinc-600 text-xs mt-1">Airflow, Kafka, dbt, scheduled DAGs</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.05s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🟨</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">AWS</span></div>
-        <h4 class="text-white font-semibold text-sm">AWS Glue</h4>
-        <p class="text-zinc-600 text-xs mt-1">Data Catalog, crawlers, PySpark jobs</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.1s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🔺</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">LAKEHOUSE</span></div>
-        <h4 class="text-white font-semibold text-sm">Databricks</h4>
-        <p class="text-zinc-600 text-xs mt-1">Delta Lake, Spark, collaborative notebooks</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.15s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">✨</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">COMPUTE</span></div>
-        <h4 class="text-white font-semibold text-sm">Spark</h4>
-        <p class="text-zinc-600 text-xs mt-1">PySpark, Structured Streaming, tuning</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.05s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🗄️</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">HADOOP</span></div>
-        <h4 class="text-white font-semibold text-sm">Hadoop</h4>
-        <p class="text-zinc-600 text-xs mt-1">HDFS, Hive, MapReduce</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.1s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🧮</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">JVM</span></div>
-        <h4 class="text-white font-semibold text-sm">Scala</h4>
-        <p class="text-zinc-600 text-xs mt-1">Typed Spark jobs, transformations</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.15s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">📓</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">NOTEBOOKS</span></div>
-        <h4 class="text-white font-semibold text-sm">Jupyter Notebooks</h4>
-        <p class="text-zinc-600 text-xs mt-1">EDA, prototyping, data validation</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-[#00ff88]/20 rounded-xl p-5 card-hover" style="transition-delay:.2s">
-        <div class="flex items-start justify-between mb-3"><span class="text-2xl">🐍</span><span class="text-[9px] font-mono tracking-wider text-[#00ff88]/70">PYTHON</span></div>
-        <h4 class="text-white font-semibold text-sm">Python &amp; SQL</h4>
-        <p class="text-zinc-600 text-xs mt-1">pandas, PySpark, warehouse queries</p>
-      </div>
-    </div>
-
-    <div class="fade-in mt-10 mb-5 flex items-center gap-4">
-      <span class="text-[10px] font-mono tracking-[2px] uppercase text-zinc-600 shrink-0">Supporting stack</span>
-      <span class="h-px w-full bg-white/[.06]"></span>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover">
-        <span class="text-2xl mb-3 block">🟦</span>
-        <h4 class="text-white font-semibold text-sm">TypeScript / JavaScript</h4>
-        <p class="text-zinc-600 text-xs mt-1">React, Vue, Node, Express</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.05s">
-        <span class="text-2xl mb-3 block">🔷</span>
-        <h4 class="text-white font-semibold text-sm">Go</h4>
-        <p class="text-zinc-600 text-xs mt-1">API routers, CLIs, infrastructure</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.1s">
-        <span class="text-2xl mb-3 block">🦀</span>
-        <h4 class="text-white font-semibold text-sm">Rust</h4>
-        <p class="text-zinc-600 text-xs mt-1">Systems tooling, CLI utilities</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.15s">
-        <span class="text-2xl mb-3 block">☁️</span>
-        <h4 class="text-white font-semibold text-sm">Cloud</h4>
-        <p class="text-zinc-600 text-xs mt-1">AWS, GCP, Azure, Vercel</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.2s">
-        <span class="text-2xl mb-3 block">🤖</span>
-        <h4 class="text-white font-semibold text-sm">AI / Agents</h4>
-        <p class="text-zinc-600 text-xs mt-1">Hermes, OmniRoute, LLM ops</p>
-      </div>
-      <div class="fade-in bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5 card-hover" style="transition-delay:.25s">
-        <span class="text-2xl mb-3 block">🔧</span>
-        <h4 class="text-white font-semibold text-sm">DevOps</h4>
-        <p class="text-zinc-600 text-xs mt-1">Docker, K8s, CI/CD, Terraform</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE STATS -->
-<section id="stats" class="py-24 md:py-32 bg-zinc-900/20 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in mb-16">
-      <span class="text-[#00ff88] font-mono text-sm">#04</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">GitHub <span class="gradient-text">analytics</span></h2>
-      <p class="text-zinc-500 mt-3 max-w-xl">Live data from <a href="https://github.com/TheRealStubbornDeveloper" target="_blank" class="text-[#00ff88] hover:underline">@TheRealStubbornDeveloper</a></p>
-    </div>
-    <div class="fade-in">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="statsGrid">
-        <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 text-center"><div class="text-zinc-600 text-xs font-mono mb-1">Repos</div><div class="text-2xl font-bold text-white" id="statRepos">—</div></div>
-        <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 text-center"><div class="text-zinc-600 text-xs font-mono mb-1">Stars</div><div class="text-2xl font-bold text-[#ffcc44]" id="statStars">—</div></div>
-        <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 text-center"><div class="text-zinc-600 text-xs font-mono mb-1">Languages</div><div class="text-2xl font-bold text-white" id="statLangs">—</div></div>
-        <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 text-center"><div class="text-zinc-600 text-xs font-mono mb-1">Top Language</div><div class="text-2xl font-bold text-[#00ff88]" id="statTopLang">—</div></div>
-      </div>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5">
-          <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase mb-4">Language Breakdown</h4>
-          <div class="h-64 relative"><canvas id="langChart"></canvas></div>
-        </div>
-        <div class="bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5">
-          <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase mb-4">Featured Repositories</h4>
-          <div class="space-y-4">
-            <a href="https://github.com/TheRealStubbornDeveloper/databar-redis-ec2" target="_blank" class="block group">
-              <div class="flex items-center justify-between gap-3"><span class="text-sm font-mono text-white group-hover:text-[#00ff88] truncate">databar-redis-ec2</span><span class="text-[10px] font-mono text-zinc-600 shrink-0">AWS / IaC</span></div>
-              <p class="text-xs text-zinc-600 mt-0.5">EC2 orchestration via AWS CloudFormation</p>
-            </a>
-            <a href="https://github.com/TheRealStubbornDeveloper/pi-pii-mask" target="_blank" class="block group">
-              <div class="flex items-center justify-between gap-3"><span class="text-sm font-mono text-white group-hover:text-[#00ff88] truncate">pi-pii-mask</span><span class="text-[10px] font-mono text-zinc-600 shrink-0">Security</span></div>
-              <p class="text-xs text-zinc-600 mt-0.5">Regex-based PII masking extension</p>
-            </a>
-            <a href="https://github.com/TheRealStubbornDeveloper/aws-sns-cli" target="_blank" class="block group">
-              <div class="flex items-center justify-between gap-3"><span class="text-sm font-mono text-white group-hover:text-[#00ff88] truncate">aws-sns-cli</span><span class="text-[10px] font-mono text-zinc-600 shrink-0">AWS / CLI</span></div>
-              <p class="text-xs text-zinc-600 mt-0.5">Command-line tooling for AWS SNS</p>
-            </a>
-            <a href="https://github.com/TheRealStubbornDeveloper/database-learning-app" target="_blank" class="block group">
-              <div class="flex items-center justify-between gap-3"><span class="text-sm font-mono text-white group-hover:text-[#00ff88] truncate">database-learning-app</span><span class="text-[10px] font-mono text-zinc-600 shrink-0">Data</span></div>
-              <p class="text-xs text-zinc-600 mt-0.5">Database-focused application work</p>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="mt-8" id="repoList">
-        <div class="bg-zinc-900/30 border border-zinc-800/50 rounded-xl p-5">
-          <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase mb-4">All Repositories</h4>
-          <div id="repoListItems">
-            <div class="text-center text-zinc-600 py-8 text-sm font-mono">Loading...</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="py-24 md:py-32 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="fade-in mb-16">
-      <span class="text-[#00ff88] font-mono text-sm">#05</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">About</h2>
-    </div>
-    <div class="grid md:grid-cols-5 gap-12">
-      <div class="md:col-span-3 fade-in">
-        <p class="text-zinc-300 leading-relaxed mb-4">
-          I'm Al Francis Gabriel Bolima — a Developer / Data Engineer based in Antipolo, Rizal. I began building production systems in 2020 while still in senior high school, and graduated as <span class="text-[#00ff88]">Programmer of the Year</span> with High Honors from ACLC Antipolo while already working with long-term client teams.
-        </p>
-        <p class="text-zinc-400 leading-relaxed mb-4">
-          Studied Computer Engineering at TIP Quezon City before the pandemic reshaped my path. I kept building through it — web apps, data pipelines, cloud infrastructure, and eventually AI agent systems.
-        </p>
-        <p class="text-zinc-400 leading-relaxed">
-          Today I work on long-term engineering contracts with client teams — designing, deploying, and maintaining the production data pipelines and AI infrastructure their systems depend on. Continuous engagement, ongoing value.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <a href="https://github.com/TheRealStubbornDeveloper" target="_blank" class="px-4 py-2 border border-zinc-700 rounded-lg text-xs text-zinc-400 hover:border-[#00ff88]/50 hover:text-white transition-all">GitHub →</a>
-          <a href="mailto:alfrancisgabriel@gmail.com" class="px-4 py-2 border border-zinc-700 rounded-lg text-xs text-zinc-400 hover:border-[#00ff88]/50 hover:text-white transition-all">Email →</a>
-          <a href="#contact" class="px-4 py-2 border border-zinc-700 rounded-lg text-xs text-zinc-400 hover:border-[#00ff88]/50 hover:text-white transition-all">Get in touch →</a>
-        </div>
-      </div>
-      <div class="md:col-span-2 fade-in">
-        <div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6">
-          <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase mb-4">Quick Facts</h4>
-          <div class="space-y-4 text-sm">
-            <div class="flex justify-between"><span class="text-zinc-500">From</span><span class="text-white">Antipolo, Philippines</span></div>
-            <div class="flex justify-between border-t border-zinc-800/50 pt-4"><span class="text-zinc-500">Role</span><span class="text-white">Developer / Data Engineer</span></div>
-            <div class="flex justify-between border-t border-zinc-800/50 pt-4"><span class="text-zinc-500">Started</span><span class="text-white">2020 (client work)</span></div>
-            <div class="flex justify-between border-t border-zinc-800/50 pt-4"><span class="text-zinc-500">Education</span><span class="text-white text-right max-w-[180px]">ACLC Antipolo SHS<br><span class="text-zinc-600 text-xs">Programmer of the Year, High Honors</span></span></div>
-            <div class="flex justify-between border-t border-zinc-800/50 pt-4"><span class="text-zinc-500">Engagement</span><span class="text-[#00ff88]">Long-term contracts</span></div>
-            <div class="flex justify-between border-t border-zinc-800/50 pt-4"><span class="text-zinc-500">AI-Assisted</span><span class="text-[#00ddff]">Always — AI is a multiplier</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="py-24 md:py-32 bg-zinc-900/10 border-t border-white/[.04]">
-  <div class="max-w-6xl mx-auto px-6 text-center">
-    <div class="fade-in max-w-2xl mx-auto">
-      <span class="text-[#00ff88] font-mono text-sm">#06</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Let's build something.</h2>
-      <p class="text-zinc-500 leading-relaxed mb-8">I work with teams on long-term engineering engagements. If you need sustained data or AI infrastructure work, let's talk.</p>
-      <a href="mailto:alfrancisgabriel@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 bg-[#00ff88] text-black font-bold rounded-xl hover:shadow-[0_0_40px_rgba(0,255,136,.3)] transition-all text-sm">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        alfrancisgabriel@gmail.com
-      </a>
-      <div class="flex justify-center gap-6 mt-8">
-        <a href="https://github.com/TheRealStubbornDeveloper" target="_blank" class="text-zinc-600 hover:text-white transition-colors"><svg class="w-5 h-5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-        <a href="mailto:alfrancisgabriel@gmail.com" class="text-zinc-600 hover:text-white transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="py-8 border-t border-white/[.04] text-center text-zinc-700 text-xs font-mono">
-  <div class="max-w-6xl mx-auto px-6">
-    <p>© 2026 StubbornDev — built with intent.</p>
-    <p class="mt-1"><a href="#pipeline-demo" class="hover:text-[#00ff88] transition-colors">pipeline demo</a> · <a href="/technews/" class="hover:text-[#00ff88] transition-colors">technews</a> · <a href="/stubborn-stats/" class="hover:text-[#00ff88] transition-colors">stats</a> · <a href="/weather/" class="hover:text-[#00ff88] transition-colors">weather</a> · <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io" target="_blank" class="hover:text-[#00ff88] transition-colors">source</a></p>
-  </div>
-</footer>
-
-<script>
-// Fade-in observer
-const observer=new IntersectionObserver(e=>{
-  e.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:.1});
-document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
-
-// Fetch stats from stubborn-stats
-async function loadStats(){
-  try{
-    const [summary,langs,repos]=await Promise.all([
-      fetch('/stubborn-stats/data/summary.json').then(r=>r.json()),
-      fetch('/stubborn-stats/data/languages.json').then(r=>r.json()),
-      fetch('/stubborn-stats/data/repos.json').then(r=>r.json())
-    ]);
-    document.getElementById('statRepos').textContent=summary.total_repos;
-    document.getElementById('statStars').textContent=summary.total_stars;
-    document.getElementById('statLangs').textContent=summary.languages_used;
-    document.getElementById('statTopLang').textContent=summary.top_language;
-
-    if(typeof Chart!=='undefined'&&langs.length){
-      const ctx=document.getElementById('langChart');
-      if(ctx){
-        new Chart(ctx,{
-          type:'doughnut',
-          data:{
-            labels:langs.map(l=>l.name),
-            datasets:[{
-              data:langs.map(l=>l.bytes),
-              backgroundColor:langs.map(l=>{
-                const colors={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178C6',HTML:'#e34c26',CSS:'#563d7c',SCSS:'#c6538c','C++':'#f34b7d','C':'#555',Go:'#00ADD8',Java:'#b07219',Kotlin:'#A97BFF',PHP:'#4F5D95',Shell:'#89e051',Rust:'#dea584','Jupyter Notebook':'#DA5B0F',Dockerfile:'#384d54'};
-                return colors[l.name]||'#666';
-              }),
-              borderColor:'#12121a',
-              borderWidth:2
-            }]
-          },
-          options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#c8c8d4',font:{size:10},padding:8,usePointStyle:true}}}}
-        });
-      }
-    }
-
-    // Render repo list — clean rows, no cards
-    const listEl=document.getElementById('repoListItems');
-    if(listEl&&repos.length){
-      // Hide student / joke / pet repos and self-referential portfolio repos.
-      // Keeps serious engineering work (databar-redis-ec2, pi-pii-mask,
-      // aws-sns-cli, database-learning-app, airflow, spark-hbase, etc.) visible.
-      const HIDDEN=new Set([
-        'Bluehacks','CovidDataGrabber','Genopets-Claim-Solana-Wallet-Scanner',
-        'OOPACT7','OOP-Python-Project-Web-For-Greg','almanac',
-        'django3aws','learning_go','nodejs-express-boilerplate','react_fetch',
-        'remote-desktop','spark-code','vuejshelpexample','webhooktest',
-        'recipeofyourmom','recipeofyourmom_react_native','recipe-of-your-mom-dev',
-        'console_python_machine_problem_of_a_friend','RPG_OOP_GAME',
-        'Edukado-Frontend','Edukado-Backend','Full-Edukado-Main',
-        'AspNetZeroLearningProject','Jenkins-Exploration','tutorial','Lahi',
-        'facerecognizer','RestMVC','flask-rest-auth','StaticPaybtawsan',
-        'Lifesteal','EternalWayfinder','pomodoroofthekings','hub',
-        'geolocatornew','geolocatorip','csvtodocx',
-        'TheRealStubbornDeveloper','alfrancisgabriel','alfrancisgabriel.github.io',
-        'gabtech.ml','portfoliov1'
-      ]);
-      const colors={Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178C6',HTML:'#e34c26',CSS:'#563d7c',Shell:'#89e051','C++':'#f34b7d',Go:'#00ADD8','C':'#555',Rust:'#dea584',Kotlin:'#A97BFF',PHP:'#4F5D95',Dockerfile:'#384d54','Jupyter Notebook':'#DA5B0F'};
-      listEl.innerHTML=repos.filter(r=>!HIDDEN.has(r.name)).sort((a,b)=>b.stars-a.stars).map(r=>{
-        const lang=r.language||'';
-        const c=lang?colors[lang]||'#666':'';
-        const desc=r.description||'';
-        return '<a href="'+r.url+'" target="_blank" class="block border-b border-zinc-800/20 last:border-0 hover:bg-zinc-800/20 -mx-5 px-5 py-3 transition-colors group">'+
-          '<div class="text-sm font-semibold text-white group-hover:text-[#00ff88] truncate">'+r.name+'</div>'+
-          (desc?'<div class="text-xs text-zinc-500 truncate mt-0.5">'+desc+'</div>':'')+
-          '<div class="flex items-center gap-3 text-xs text-zinc-600 mt-1.5">'+
-          '<span>⭐ '+r.stars+'</span>'+
-          '<span>🔀 '+r.forks+'</span>'+
-          (lang?'<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:'+c+'"></span>'+lang+'</span>':'')+
-          '</div></a>';
-      }).join('');
-    }
-  }catch(e){console.error('Stats load error:',e)}
-}
-
-// Data pipeline simulator — synthetic messy records -> clean dataset
-const RAW_ROWS = [
-  { id:' 101 ', name:'juan  D. CRUZ', email:'JUAN.CRUZ@Example.COM ', date:'03/14/2024', amount:'$1,250.00', status:'active' },
-  { id:'102', name:'maria santos', email:'maria.santos@example.com', date:'2024-03-15', amount:'980.50', status:'ACTIVE' },
-  { id:'103', name:'  ana reyes ', email:' ana.reyes@example.com ', date:'15 Mar 2024', amount:'PHP 2,300', status:'act' },
-  { id:'101', name:'Juan D. Cruz', email:'juan.cruz@example.com', date:'2024-03-16', amount:'$1,300.00', status:'active' },
-  { id:'104', name:'Ben Chua', email:'not-an-email', date:'2024/03/17', amount:'N/A', status:'pending' },
-  { id:'105', name:'  LEAH  TORRES ', email:'leah.torres@example.com', date:'March 18, 2024', amount:'$450', status:'paid' }
-];
-const rawPre = document.getElementById('rawData');
-if (rawPre) rawPre.textContent = JSON.stringify(RAW_ROWS, null, 2);
-
-const pad2 = n => String(n).padStart(2, '0');
-function parseDate(v){
-  const s = String(v||'').trim();
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if (m) return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3]);
-  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (m) return m[3]+'-'+pad2(m[1])+'-'+pad2(m[2]);
-  m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
-  if (m) return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3]);
-  const d = new Date(s);
-  return isNaN(d.getTime()) ? null : d.toISOString().slice(0,10);
-}
-function parseAmount(v){
-  const s = String(v||'');
-  if (!/\d/.test(s)) return null;
-  const n = Number(s.replace(/[^\d.-]/g, ''));
-  return Number.isFinite(n) ? n : null;
-}
-function cleanRow(r){
-  const email = String(r.email||'').trim().toLowerCase();
-  const statusMap = { act:'active', active:'active', paid:'paid', pending:'pending' };
-  const status = String(r.status||'').trim().toLowerCase();
-  return {
-    id: String(r.id||'').trim(),
-    name: String(r.name||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/\b\w/g, c=>c.toUpperCase()),
-    email: email,
-    date: parseDate(r.date),
-    amount: parseAmount(r.amount),
-    status: statusMap[status] || status
-  };
-}
-function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
-
-async function runPipeline(){
-  const btn = document.getElementById('runPipeline');
-  const out = document.getElementById('cleanOutput');
-  const log = document.getElementById('pipelineLog');
-  if (!btn || !out || !log) return;
-  btn.disabled = true; btn.textContent = 'Running…';
-  out.textContent = ''; log.innerHTML = '';
-  const lines = [];
-  const addLog = t => { lines.push(t); log.innerHTML = lines.map(l=>'<div>› '+l+'</div>').join(''); };
-  const wait = ms => new Promise(r=>setTimeout(r, ms));
-
-  addLog('Reading 6 raw records…'); await wait(260);
-  const cleaned = RAW_ROWS.map(cleanRow);
-  addLog('Trimmed + normalized text fields'); await wait(220);
-  addLog('Parsed dates to ISO-8601'); await wait(220);
-  const rejected = cleaned.filter(r => !validEmail(r.email) || !r.date || r.amount === null);
-  addLog('Rejected '+rejected.length+' invalid record(s)'); await wait(220);
-  const accepted = cleaned.filter(r => validEmail(r.email) && r.date && r.amount !== null);
-  const byEmail = new Map();
-  let merged = 0;
-  for (const r of accepted){
-    const prev = byEmail.get(r.email);
-    if (prev){ merged++; if (r.date > prev.date) byEmail.set(r.email, r); }
-    else byEmail.set(r.email, r);
-  }
-  addLog('Deduplicated '+merged+' duplicate key(s) — kept latest'); await wait(220);
-  const finalRows = [...byEmail.values()].sort((a,b)=>a.date.localeCompare(b.date));
-  addLog('Wrote '+finalRows.length+' clean records');
-
-  const table = document.createElement('table');
-  table.className = 'w-full text-left border-collapse';
-  const thead = document.createElement('thead');
-  const hr = document.createElement('tr');
-  ['id','name','email','date','amount','status'].forEach(h=>{
-    const th = document.createElement('th');
-    th.className = 'text-[10px] uppercase tracking-wider text-zinc-600 font-mono pb-2 border-b border-zinc-800';
-    th.textContent = h; hr.appendChild(th);
-  });
-  thead.appendChild(hr); table.appendChild(thead);
-  const tbody = document.createElement('tbody');
-  finalRows.forEach(r=>{
-    const tr = document.createElement('tr');
-    [r.id, r.name, r.email, r.date, '$'+r.amount.toFixed(2), r.status].forEach((v,i)=>{
-      const td = document.createElement('td');
-      td.className = 'py-2 border-b border-zinc-800/40 ' + (i===4 ? 'text-[#00ff88]' : 'text-zinc-400');
-      td.textContent = v; tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
-  out.innerHTML = ''; out.appendChild(table);
-  btn.disabled = false; btn.textContent = 'Run again ↻';
-}
-const runBtn = document.getElementById('runPipeline');
-if (runBtn) runBtn.addEventListener('click', runPipeline);
-
-// Load stats after page and Chart.js
-if(document.readyState==='complete'){
-  loadStats();
-}else{
-  window.addEventListener('load',loadStats);
-}
-</script>
+  </footer>
 </body>
 </html>

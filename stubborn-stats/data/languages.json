@@ -1,37 +1,12 @@
 [
   {
-    "name": "Python",
-    "bytes": 250117,
-    "pct": 63.8
+    "name": "Kotlin",
+    "bytes": 30225,
+    "pct": 84.6
   },
   {
     "name": "TypeScript",
-    "bytes": 94199,
-    "pct": 24.0
-  },
-  {
-    "name": "Kotlin",
-    "bytes": 30225,
-    "pct": 7.7
-  },
-  {
-    "name": "PowerShell",
-    "bytes": 12884,
-    "pct": 3.3
-  },
-  {
-    "name": "Shell",
-    "bytes": 3211,
-    "pct": 0.8
-  },
-  {
-    "name": "Batchfile",
-    "bytes": 1232,
-    "pct": 0.3
-  },
-  {
-    "name": "HTML",
-    "bytes": 359,
-    "pct": 0.1
+    "bytes": 5517,
+    "pct": 15.4
   }
 ]

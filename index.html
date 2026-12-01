@@ -238,15 +238,12 @@ code,.font-mono{font-family:'JetBrains Mono',monospace}
       </div>
       <div class="bg-zinc-900/20 border border-zinc-800/50 rounded-2xl p-6 card-hover hover:neon-border group">
         <div class="flex items-center gap-2 mb-3">
-          <span class="px-2.5 py-1 bg-[#00ff88]/10 rounded-md text-[10px] font-mono text-[#00ff88] tracking-wider">LIVE</span>
-          <span class="text-[10px] font-mono text-zinc-600">Web App</span>
+          <span class="px-2.5 py-1 bg-[#00ddff]/10 rounded-md text-[10px] font-mono text-[#00ddff] tracking-wider">DEMO</span>
+          <span class="text-[10px] font-mono text-zinc-600">Data Engineering</span>
         </div>
-        <h3 class="font-bold text-white mb-2">Cryptomon</h3>
-        <p class="text-zinc-500 text-sm leading-relaxed mb-4">Real-time crypto movement monitor — Binance OHLCV data, configurable thresholds for 1h/4h/12h/1d windows, alerting. 72-hour rolling window in browser.</p>
-        <div class="flex items-center justify-between">
-          <a href="/cryptomon/" class="text-xs font-mono text-[#00ff88] group-hover:underline">Open monitor →</a>
-          <span class="w-2 h-2 rounded-full bg-[#00ff88] pulse-dot"></span>
-        </div>
+        <h3 class="font-bold text-white mb-2">Messy → Clean Pipeline</h3>
+        <p class="text-zinc-500 text-sm leading-relaxed mb-4">Interactive simulation: inconsistent raw records in, typed and deduplicated dataset out. Synthetic data only.</p>
+        <a href="#pipeline-demo" class="text-xs font-mono text-[#00ff88] group-hover:underline">Run simulation →</a>
       </div>
     </div>
 
@@ -288,6 +285,46 @@ code,.font-mono{font-family:'JetBrains Mono',monospace}
         </div>
       </div>
       <p class="text-xs text-zinc-600 mt-6 leading-relaxed">Client production environments are covered by NDA. This diagram is a generic public demo of the same architecture pattern — useful for walkthroughs without exposing any client data or infrastructure.</p>
+    </div>
+
+    <!-- DATA PIPELINE SIMULATOR -->
+    <div id="pipeline-demo" class="fade-in mt-8 bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 md:p-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 bg-[#00ff88]/10 rounded-md text-[10px] font-mono text-[#00ff88] tracking-wider">INTERACTIVE DEMO</span>
+        <span class="text-[10px] font-mono text-zinc-600">Data Engineering</span>
+      </div>
+      <h3 class="font-bold text-white text-xl mb-2">Messy → Clean: a data pipeline simulation</h3>
+      <p class="text-zinc-500 text-sm leading-relaxed mb-6 max-w-3xl">Raw records from different systems, with the problems that actually show up: mixed date formats, inconsistent casing, duplicate keys, currency strings, and missing values. Run the pipeline to watch deterministic rules produce a typed, deduplicated dataset. Synthetic data only.</p>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-zinc-950/40 border border-zinc-800 rounded-xl p-5">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase">01 / Raw input</h4>
+            <span class="text-[10px] font-mono text-amber-400">6 records · mixed formats</span>
+          </div>
+          <pre id="rawData" class="text-[11px] leading-relaxed text-zinc-400 font-mono whitespace-pre-wrap break-words max-h-72 overflow-auto"></pre>
+        </div>
+        <div class="bg-zinc-950/40 border border-zinc-800 rounded-xl p-5">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h4 class="text-xs font-mono text-zinc-600 tracking-wider uppercase">02 / Clean output</h4>
+            <button id="runPipeline" type="button" class="text-[11px] font-mono px-3 py-1.5 rounded-lg border border-[#00ff88]/40 text-[#00ff88] hover:bg-[#00ff88]/10 transition-all">Run pipeline →</button>
+          </div>
+          <div id="cleanOutput" class="text-[11px] font-mono text-zinc-600 max-h-72 overflow-auto">Awaiting input. Press "Run pipeline" to transform the raw records.</div>
+          <div id="pipelineLog" class="mt-4 space-y-1 text-[11px] font-mono text-zinc-600"></div>
+        </div>
+      </div>
+      <details class="mt-6 border-t border-white/[.04] pt-5">
+        <summary class="cursor-pointer text-xs font-mono text-zinc-500 hover:text-[#00ff88] transition-colors">Show transformation rules (Python-style) ▾</summary>
+        <pre class="mt-4 text-[11px] leading-relaxed text-zinc-500 font-mono whitespace-pre-wrap overflow-auto bg-zinc-950/40 border border-zinc-800 rounded-xl p-4">clean = (
+    raw
+    .pipe(trim_and_titlecase_names)
+    .pipe(normalize_emails)
+    .pipe(parse_dates)          # MM/DD/YYYY, ISO, "15 Mar 2024" -&gt; ISO
+    .pipe(parse_amounts)        # "$1,250.00" -&gt; 1250.00 (float)
+    .pipe(drop_invalid)         # bad email / missing amount -&gt; rejected
+    .pipe(deduplicate, key="email", keep="latest")
+)</pre>
+      </details>
+      <p class="text-xs text-zinc-600 mt-5 leading-relaxed">All records above are fabricated for the demo — the same shape of cleanup that feeds a warehouse table.</p>
     </div>
   </div>
 </section>
@@ -468,7 +505,7 @@ code,.font-mono{font-family:'JetBrains Mono',monospace}
 <footer class="py-8 border-t border-white/[.04] text-center text-zinc-700 text-xs font-mono">
   <div class="max-w-6xl mx-auto px-6">
     <p>© 2026 StubbornDev — built with intent.</p>
-    <p class="mt-1"><a href="/cryptomon/" class="hover:text-[#00ff88] transition-colors">cryptomon</a> · <a href="/technews/" class="hover:text-[#00ff88] transition-colors">technews</a> · <a href="/stubborn-stats/" class="hover:text-[#00ff88] transition-colors">stats</a> · <a href="/weather/" class="hover:text-[#00ff88] transition-colors">weather</a> · <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io" target="_blank" class="hover:text-[#00ff88] transition-colors">source</a></p>
+    <p class="mt-1"><a href="#pipeline-demo" class="hover:text-[#00ff88] transition-colors">pipeline demo</a> · <a href="/technews/" class="hover:text-[#00ff88] transition-colors">technews</a> · <a href="/stubborn-stats/" class="hover:text-[#00ff88] transition-colors">stats</a> · <a href="/weather/" class="hover:text-[#00ff88] transition-colors">weather</a> · <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io" target="_blank" class="hover:text-[#00ff88] transition-colors">source</a></p>
   </div>
 </footer>
 
@@ -557,6 +594,107 @@ async function loadStats(){
     }
   }catch(e){console.error('Stats load error:',e)}
 }
+
+// Data pipeline simulator — synthetic messy records -> clean dataset
+const RAW_ROWS = [
+  { id:' 101 ', name:'juan  D. CRUZ', email:'JUAN.CRUZ@Example.COM ', date:'03/14/2024', amount:'$1,250.00', status:'active' },
+  { id:'102', name:'maria santos', email:'maria.santos@example.com', date:'2024-03-15', amount:'980.50', status:'ACTIVE' },
+  { id:'103', name:'  ana reyes ', email:' ana.reyes@example.com ', date:'15 Mar 2024', amount:'PHP 2,300', status:'act' },
+  { id:'101', name:'Juan D. Cruz', email:'juan.cruz@example.com', date:'2024-03-16', amount:'$1,300.00', status:'active' },
+  { id:'104', name:'Ben Chua', email:'not-an-email', date:'2024/03/17', amount:'N/A', status:'pending' },
+  { id:'105', name:'  LEAH  TORRES ', email:'leah.torres@example.com', date:'March 18, 2024', amount:'$450', status:'paid' }
+];
+const rawPre = document.getElementById('rawData');
+if (rawPre) rawPre.textContent = JSON.stringify(RAW_ROWS, null, 2);
+
+const pad2 = n => String(n).padStart(2, '0');
+function parseDate(v){
+  const s = String(v||'').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return m[3]+'-'+pad2(m[1])+'-'+pad2(m[2]);
+  m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if (m) return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3]);
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? null : d.toISOString().slice(0,10);
+}
+function parseAmount(v){
+  const s = String(v||'');
+  if (!/\d/.test(s)) return null;
+  const n = Number(s.replace(/[^\d.-]/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+function cleanRow(r){
+  const email = String(r.email||'').trim().toLowerCase();
+  const statusMap = { act:'active', active:'active', paid:'paid', pending:'pending' };
+  const status = String(r.status||'').trim().toLowerCase();
+  return {
+    id: String(r.id||'').trim(),
+    name: String(r.name||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/\b\w/g, c=>c.toUpperCase()),
+    email: email,
+    date: parseDate(r.date),
+    amount: parseAmount(r.amount),
+    status: statusMap[status] || status
+  };
+}
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+async function runPipeline(){
+  const btn = document.getElementById('runPipeline');
+  const out = document.getElementById('cleanOutput');
+  const log = document.getElementById('pipelineLog');
+  if (!btn || !out || !log) return;
+  btn.disabled = true; btn.textContent = 'Running…';
+  out.textContent = ''; log.innerHTML = '';
+  const lines = [];
+  const addLog = t => { lines.push(t); log.innerHTML = lines.map(l=>'<div>› '+l+'</div>').join(''); };
+  const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+  addLog('Reading 6 raw records…'); await wait(260);
+  const cleaned = RAW_ROWS.map(cleanRow);
+  addLog('Trimmed + normalized text fields'); await wait(220);
+  addLog('Parsed dates to ISO-8601'); await wait(220);
+  const rejected = cleaned.filter(r => !validEmail(r.email) || !r.date || r.amount === null);
+  addLog('Rejected '+rejected.length+' invalid record(s)'); await wait(220);
+  const accepted = cleaned.filter(r => validEmail(r.email) && r.date && r.amount !== null);
+  const byEmail = new Map();
+  let merged = 0;
+  for (const r of accepted){
+    const prev = byEmail.get(r.email);
+    if (prev){ merged++; if (r.date > prev.date) byEmail.set(r.email, r); }
+    else byEmail.set(r.email, r);
+  }
+  addLog('Deduplicated '+merged+' duplicate key(s) — kept latest'); await wait(220);
+  const finalRows = [...byEmail.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  addLog('Wrote '+finalRows.length+' clean records');
+
+  const table = document.createElement('table');
+  table.className = 'w-full text-left border-collapse';
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  ['id','name','email','date','amount','status'].forEach(h=>{
+    const th = document.createElement('th');
+    th.className = 'text-[10px] uppercase tracking-wider text-zinc-600 font-mono pb-2 border-b border-zinc-800';
+    th.textContent = h; hr.appendChild(th);
+  });
+  thead.appendChild(hr); table.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  finalRows.forEach(r=>{
+    const tr = document.createElement('tr');
+    [r.id, r.name, r.email, r.date, '$'+r.amount.toFixed(2), r.status].forEach((v,i)=>{
+      const td = document.createElement('td');
+      td.className = 'py-2 border-b border-zinc-800/40 ' + (i===4 ? 'text-[#00ff88]' : 'text-zinc-400');
+      td.textContent = v; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  out.innerHTML = ''; out.appendChild(table);
+  btn.disabled = false; btn.textContent = 'Run again ↻';
+}
+const runBtn = document.getElementById('runPipeline');
+if (runBtn) runBtn.addEventListener('click', runPipeline);
 
 // Load stats after page and Chart.js
 if(document.readyState==='complete'){

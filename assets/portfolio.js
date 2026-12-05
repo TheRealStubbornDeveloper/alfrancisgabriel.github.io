@@ -43,19 +43,26 @@ function parseAmount(value) {
   return Number.isSafeInteger(cents) ? { cents, currency: currency.trim() === 'PHP' ? 'PHP' : 'USD' } : null;
 }
 
+// Data contract: docs/DATA-CONTRACT.md. Status aliases are the only accepted shortcuts.
+const STATUS_ALIASES = { act: 'active' };
+const ALLOWED_STATUSES = new Set(['active', 'pending', 'paid']);
+
 function normalizeRecord(raw) {
   const email = raw.email.trim().toLowerCase();
+  const name = raw.name.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\b[a-z]/g, char => char.toUpperCase());
   const date = parseDate(raw.date);
   const amount = parseAmount(raw.amount);
-  const status = raw.status.trim().toLowerCase();
+  const statusInput = raw.status.trim().toLowerCase();
+  const status = STATUS_ALIASES[statusInput] ?? statusInput;
   const id = raw.id.trim();
   const errors = [];
+  if (!name) errors.push('missing name');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('invalid email');
   if (!date) errors.push('invalid date');
   if (!amount) errors.push('missing or invalid amount');
+  if (!ALLOWED_STATUSES.has(status)) errors.push(`unsupported status '${statusInput}'`);
   if (errors.length) return { rejection: `Rejected record ${id}: ${errors.join('; ')}.` };
-  const name = raw.name.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\b[a-z]/g, char => char.toUpperCase());
-  return { row: { id, name, email, date, ...amount, status: status === 'act' ? 'active' : status } };
+  return { row: { id, name, email, date, ...amount, status } };
 }
 
 function median(values) {

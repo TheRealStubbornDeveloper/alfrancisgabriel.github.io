@@ -3,13 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Al Francis Gabriel Bolima, Developer / Data Engineer. Explore production data architecture and an interactive ETL demo with anomaly detection.">
+  <meta name="description" content="Al Francis Gabriel Bolima, Developer / Data Engineer. Public proof: ETL demo, decision log, engineering standards, and reproducible data artifacts.">
   <meta name="theme-color" content="#0d1622">
   <title>Al Francis Gabriel Bolima | Developer / Data Engineer</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stubborndeveloper.top/">
+  <meta property="og:title" content="Al Francis Gabriel Bolima | Developer / Data Engineer">
+  <meta property="og:description" content="Public proof of data engineering work: ETL demo, decision log, and engineering standards.">
+  <meta property="og:image" content="https://stubborndeveloper.top/assets/img/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Al Francis Gabriel Bolima, Developer / Data Engineer, with a pipeline diagram: ingest, validate, publish.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Al Francis Gabriel Bolima | Developer / Data Engineer">
+  <meta name="twitter:description" content="Public proof of data engineering work: ETL demo, decision log, and engineering standards.">
+  <meta name="twitter:image" content="https://stubborndeveloper.top/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="Name, role, and an ingest-validate-publish pipeline diagram.">
   <link rel="canonical" href="https://stubborndeveloper.top/">
   <link rel="icon" href="assets/img/monogram.svg?v=steel" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=portrait">
-  <script defer src="assets/portfolio.js?v=steel"></script>
+  <link rel="stylesheet" href="assets/site.css?v=proof">
+  <script defer src="assets/portfolio.js?v=contract"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,6 +32,8 @@
       <a class="brand" href="#hero"><img src="assets/img/monogram.svg?v=steel" width="36" height="36" alt=""> <span>Al Francis Gabriel Bolima</span></a>
       <nav aria-label="Main navigation">
         <a href="#projects">Work</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#standards">Standards</a>
         <a href="#skills">Stack</a>
         <a href="#work">Experience</a>
         <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -31,7 +47,7 @@
         <div>
           <p class="eyebrow">Developer / Data Engineer</p>
           <h1 id="hero-title">Al Francis Gabriel Bolima</h1>
-          <p class="lede">I build and maintain data pipelines and cloud infrastructure, with a focus on reliable ETL, data quality, and monitoring.</p>
+          <p class="lede">I design data platforms — ingestion, ETL, and the standards that keep them reliable — and ship the working implementation.</p>
           <div class="actions">
             <a class="button light" href="#projects">Explore portfolio <span aria-hidden="true">↘</span></a>
             <a class="button outline" href="#pipeline-demo">Try the pipeline <span aria-hidden="true">→</span></a>
@@ -54,6 +70,8 @@
           <p class="eyebrow">01 / Selected work</p>
           <div><h2 id="projects-title">Data engineering in practice</h2><p>See the architecture, then run a small pipeline to clean records and flag unusual amounts.</p></div>
         </div>
+
+        <p class="proof-strip"><strong>Why public demos?</strong> Client work stays confidential, so I reproduce the same patterns with synthetic data and open repositories you can inspect — verify the skill, not just the claim. <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/CAPABILITY-MAP.md">Capability map <span aria-hidden="true">↗</span></a></p>
 
         <article class="architecture panel" aria-labelledby="architecture-title">
           <div class="project-heading architecture-heading">
@@ -149,9 +167,9 @@
           <details class="rules">
             <summary>Review the transformation rules</summary>
             <ol>
-              <li>Trim whitespace and standardize names, email addresses, and status values.</li>
+              <li>Trim whitespace and standardize names, emails, and statuses against the <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/DATA-CONTRACT.md">data contract <span aria-hidden="true">↗</span></a> (<code>act</code> → <code>active</code>).</li>
               <li>Parse dates to ISO format and store amounts as integer cents, with a separate currency field.</li>
-              <li>Reject rows with invalid email addresses, dates, or amounts.</li>
+              <li>Reject rows with an empty name, invalid email, date, amount, or unsupported status.</li>
               <li>Group by email address, keep the newest valid record, then sort by date.</li>
               <li>Within each currency, score the amount using the absolute modified z-score: 0.6745 × distance from the median ÷ median absolute deviation (MAD). Skip scoring if there are fewer than five records or if the MAD is zero.</li>
             </ol>
@@ -162,9 +180,69 @@
       </div>
     </section>
 
+    <section class="section" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Design decisions</p>
+          <div><h2 id="decisions-title">The reasoning behind the pipeline</h2><p>A diagram shows what; these notes show why. These are the actual trade-offs in the demo above, written down so you can check how I think — not just what I claim.</p></div>
+        </div>
+        <div class="decision-grid">
+          <details class="decision panel" open>
+            <summary><span class="decision-id">ADR 01</span><span>Reject with a reason; never silently drop rows</span><span class="decision-plus" aria-hidden="true">+</span></summary>
+            <div class="decision-body">
+              <p><strong>Context.</strong> Source records arrive with inconsistent emails, dates, and amounts. Quietly discarding bad rows hides upstream breakage.</p>
+              <p><strong>Decision.</strong> Validate each row, collect a specific rejection reason, and continue with the valid rows. Every rejection is printed in the run log.</p>
+              <p><strong>Trade-off.</strong> The pipeline is noisier and needs an owner for the review queue — deliberate, because silent data loss is worse.</p>
+            </div>
+          </details>
+          <details class="decision panel">
+            <summary><span class="decision-id">ADR 02</span><span>Upsert by identity and newest date, not by file order</span><span class="decision-plus" aria-hidden="true">+</span></summary>
+            <div class="decision-body">
+              <p><strong>Context.</strong> Replays and duplicate events are normal. Row order is not a reliable signal of which record is current.</p>
+              <p><strong>Decision.</strong> Normalize the email as the identity key, keep the newest valid record per key, and sort the published table by date.</p>
+              <p><strong>Trade-off.</strong> This assumes the identity field is stable. That assumption belongs in the data contract, and raw history stays available for replay.</p>
+            </div>
+          </details>
+          <details class="decision panel">
+            <summary><span class="decision-id">ADR 03</span><span>Money is integer cents plus an explicit currency</span><span class="decision-plus" aria-hidden="true">+</span></summary>
+            <div class="decision-body">
+              <p><strong>Context.</strong> Floating-point amounts and mixed currencies produce incorrect aggregates and broken reports.</p>
+              <p><strong>Decision.</strong> Parse amounts into integer cents, store currency in its own column, and never add across currencies.</p>
+              <p><strong>Trade-off.</strong> Formatting has to happen at the presentation edge — a small price for deterministic math.</p>
+            </div>
+          </details>
+          <details class="decision panel">
+            <summary><span class="decision-id">ADR 04</span><span>Median/MAD scoring per currency, with guardrails</span><span class="decision-plus" aria-hidden="true">+</span></summary>
+            <div class="decision-body">
+              <p><strong>Context.</strong> Mean and standard deviation are dragged around by the very outlier you want to catch; cross-currency comparisons are meaningless.</p>
+              <p><strong>Decision.</strong> Use the absolute modified z-score within each currency. Skip scoring when there are fewer than five records or the median absolute deviation is zero.</p>
+              <p><strong>Trade-off.</strong> Deliberately conservative: small groups stay unscored and are labeled "Not scored" instead of producing a confident-looking false flag. Change the threshold in the demo and watch the review queue react.</p>
+            </div>
+          </details>
+        </div>
+        <p class="supporting"><strong>Full notes</strong> <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/DECISIONS.md">Decision log in the repo <span aria-hidden="true">↗</span></a> · <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/CAPABILITY-MAP.md">Capability map <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="standards" aria-labelledby="standards-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Engineering standards</p>
+        <div><h2 id="standards-title">How I design, not just what I use</h2><p>These are the defaults I bring to a data platform. Each one links to a public artifact you can inspect.</p></div>
+      </div>
+      <div class="standard-grid">
+        <article class="standard-card"><span class="step-number">01</span><h3>Contract first</h3><p>Agree the schema, allowed values, and ownership before writing transformation code.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/DATA-CONTRACT.md">Data contract <span aria-hidden="true">↗</span></a></article>
+        <article class="standard-card"><span class="step-number">02</span><h3>Replayable by default</h3><p>Runs are idempotent and parameterized, so a backfill is the same code as a live run.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js#L164-L186">Run handler <span aria-hidden="true">↗</span></a></article>
+        <article class="standard-card"><span class="step-number">03</span><h3>Quality gates + quarantine</h3><p>Bad rows get a reason and a review queue; they never quietly vanish or block good data.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js#L50-L66">Validation rules <span aria-hidden="true">↗</span></a></article>
+        <article class="standard-card"><span class="step-number">04</span><h3>Observe every run</h3><p>Row counts, rejections, baselines, and a readable log ship with the pipeline, not after it.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js#L179-L185">Run log <span aria-hidden="true">↗</span></a></article>
+        <article class="standard-card"><span class="step-number">05</span><h3>Isolated, named configuration</h3><p>Thresholds and allowed values are declared once, apart from the transformation logic, so a change is a one-line edit.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js#L47-L48">Status constants <span aria-hidden="true">↗</span></a></article>
+        <article class="standard-card"><span class="step-number">06</span><h3>Privacy by default</h3><p>Synthetic or masked data in demos, secrets out of source, and a verification pass before delivery.</p><a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/assets/portfolio.js#L1-L11">Synthetic input <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <p class="supporting"><strong>Working checklist</strong> <a href="https://github.com/TheRealStubbornDeveloper/alfrancisgabriel.github.io/blob/main/docs/STANDARDS.md">Standards &amp; review checklist <span aria-hidden="true">↗</span></a></p>
+    </section>
+
     <section class="section wrap" id="skills" aria-labelledby="skills-title">
       <div class="section-heading">
-        <p class="eyebrow">02 / Capabilities</p>
+        <p class="eyebrow">04 / Capabilities</p>
         <div><h2 id="skills-title">The data engineering stack</h2><p>Tools for building pipelines, processing data at scale, and validating what gets delivered.</p></div>
       </div>
       <div class="stack-grid">
@@ -179,7 +257,7 @@
     <section class="section experience-section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">03 / Experience</p>
+          <p class="eyebrow">05 / Experience</p>
           <div><h2 id="work-title">Career &amp; background</h2><p>My work started with web applications and APIs, then expanded into data platforms, cloud infrastructure, and AI tooling.</p></div>
         </div>
         <div class="experience-grid">
@@ -204,7 +282,7 @@
 
     <section class="section wrap" id="stats" aria-labelledby="stats-title">
       <div class="section-heading">
-        <p class="eyebrow">04 / Open source</p>
+        <p class="eyebrow">06 / Open source</p>
         <div><h2 id="stats-title">Selected repositories</h2><p>Public examples of infrastructure, privacy tooling, and database work.</p></div>
       </div>
       <div class="repo-grid">
@@ -220,7 +298,7 @@
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
-        <div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Get in touch</h2><p>For professional inquiries or questions about the work on this site.</p></div>
+        <div><p class="eyebrow">07 / Contact</p><h2 id="contact-title">Get in touch</h2><p>For professional inquiries or questions about the work on this site.</p></div>
         <div class="actions"><a class="button light" href="mailto:alfrancisgabriel@gmail.com">Send an email <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/TheRealStubbornDeveloper">GitHub profile <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>

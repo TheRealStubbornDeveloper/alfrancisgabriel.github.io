@@ -184,6 +184,17 @@ button, select { font: inherit; }
 .standard-card p { color: var(--muted); font-size: .86rem; }
 .standard-card a { display: inline-block; margin-top: .55rem; color: var(--accent); font-size: .78rem; font-weight: 680; }
 
+.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.project-item { padding: 1.25rem; }
+.project-item h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.project-client { color: var(--accent); font-size: .82rem; font-weight: 600; margin: 0 0 .65rem; }
+.project-item > p:not(.project-client):not(.project-stack) { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 0 0 .85rem; }
+.project-stack { color: var(--muted); font-size: .78rem; font-family: var(--mono, monospace); margin: 0; }
+
+@media (max-width: 48rem) {
+  .project-list { grid-template-columns: minmax(0, 1fr); }
+}
+
 .contact-section { padding-block: clamp(2.5rem, 6vw, 4.7rem); background: var(--dark); color: white; }
 .contact-inner { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; }
 .contact-inner h2 { margin: .5rem 0 .7rem; }

@@ -184,7 +184,7 @@ button, select { font: inherit; }
 .standard-card p { color: var(--muted); font-size: .86rem; }
 .standard-card a { display: inline-block; margin-top: .55rem; color: var(--accent); font-size: .78rem; font-weight: 680; }
 
-.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; margin-bottom: 1.5rem; }
 .project-item { padding: 1.25rem; }
 .project-item h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
 .project-client { color: var(--accent); font-size: .82rem; font-weight: 600; margin: 0 0 .65rem; }
